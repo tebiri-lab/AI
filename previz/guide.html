@@ -82,7 +82,7 @@ code { background:var(--code-bg); border:1px solid var(--line); border-radius:4p
 
 <main id="root">
   <h1>범용 프롬프트 설정 가이드</h1>
-  <p class="lead">특정 프로젝트와 무관하게 쓸 수 있는 원칙 72개. 링크 분석(1차 21개, 2차 17개, 3차 10개, 4차 5개, 5차 9개, 6차 7개, 7차 10개)에서 온 것은 <span class="tag new">신규</span>, 기존 학습에서 온 것은 <span class="tag old">기존</span>으로 표시했습니다.</p>
+  <p class="lead">특정 프로젝트와 무관하게 쓸 수 있는 원칙 129개. 링크 분석(1차 21개, 2차 17개, 3차 10개, 4차 5개, 5차 9개, 6차 7개, 7차 10개, 8차 10개, 9차 8개, 10차 7개, 11차 7개, 12차 8개, 13차 2개, 14차 12개)에서 온 것은 <span class="tag new">신규</span>, 기존 학습에서 온 것은 <span class="tag old">기존</span>으로 표시했습니다.</p>
   <div class="tools">
     <button id="fNew" aria-pressed="false">신규만 보기</button>
     <button id="cpAll">전체 복사</button>
@@ -134,13 +134,96 @@ code { background:var(--code-bg); border:1px solid var(--line); border-radius:4p
   <aside class="note">
     <h2>7차 링크: 반례·주의</h2>
     <ul>
-      <li>63·65의 렌즈·무빙별 프롬프트 원문은 DM 제공이라 받지 못함. 이름 목록과 예시 장면만 영상 프레임에서 확인</li>
+      <li>63의 렌즈 프롬프트 원문은 작성자 Notion에서 확인(74번). 원본도 렌즈 이름 + 보이는 결과 + 카메라 위치로 써서 cinema-director 규칙과 충돌 없음. 다만 FOV 각도는 없음. 65 무빙 프롬프트 Notion은 아직 열어 보지 않음</li>
       <li>63은 "렌즈 이름 한 줄만 바꾸면 차이가 난다"고 하지만, 기존 규칙은 이름만 쓰지 말고 보이는 결과로 쓰라는 것(cinema-director) — 이름 + 보이는 결과를 함께 쓰는 쪽으로 정리</li>
       <li>64의 34종은 일러스트 얼굴 예시라 실사 영상에서 같은 결과가 나오는지는 확인 못함</li>
       <li>66 RMBG 3.0의 "12개 중 7개 1위"는 BRIA 자체 평가. 공개 가중치는 비상업용</li>
       <li>67~72(@cutovenai 블로그)는 사용자가 붙여 준 본문 텍스트만 봄 — 글 속 비교 사진(금지어 유무, 피부, 빛)은 확인 못함</li>
       <li>67·72는 모든 프롬프트에 sensor/film grain을 넣지만, 기존 학습은 "그레인은 언캐니를 가릴 뿐 고치지 않고, 이후 영상에서 깜빡임·고정 노이즈를 만들 수 있다" — 이미지 단계 그레인은 약하게, 영상 레퍼런스용 이미지에선 빼고 비교 필요</li>
       <li>블로그 영상 프롬프트는 시작 이미지를 첫 프레임으로 씀 — 우리 방식(시작/끝 프레임 안 씀, @Image 레퍼런스만)으로 바꿔 써야 함</li>
+    </ul>
+  </aside>
+
+  <aside class="note">
+    <h2>8차 링크: 반례·주의</h2>
+    <ul>
+      <li>⚠️ cinema-director는 "컷이 있는 시퀀스는 15초 이하"인데, 커플 브이로그는 30초 6구간 컷을 프롬프트 하나로 받았고(6구간 중 5개 사용), PJ Ace도 28초 8컷·11컷을 프롬프트 하나로 만들었음(시퀀스당 3~7회 실행) — 규칙을 완화할지 판단 필요</li>
+      <li>반대로 립스틱 광고는 15초 한 칸에서 소품이 섞여 5초×3으로 나눔 — 나누는 기준이 '컷 수'보다 '구간마다 소품이 바뀌는지'일 수 있음</li>
+      <li>립스틱 모델 프롬프트는 model-like features·glass skin·newest iPhone으로 67번 리얼리즘(평범한 얼굴·피부 흠)과 반대 — 뷰티 광고 목적. 커플 시트는 모공·비대칭 REALISM 문단을 넣음</li>
+      <li>립스틱 광고는 구간별 `slow motion at 40%`를 씀 ↔ 72번 `no slow motion`(실사 다큐용). 광고 연출에서는 구간을 지정한 슬로모션이 쓰임</li>
+      <li>Seedream 5.5 평가 숫자는 바이트댄스 자체 평가, 한글 글자는 평가 대상 아님</li>
+      <li>결과 영상은 보지 못하고 Notion 본문·프롬프트 원문만 확인. 카메라 무빙 Notion 2건은 같은 20종(장소만 숲/복싱장)</li>
+    </ul>
+  </aside>
+
+  <aside class="note">
+    <h2>9차 링크: 반례·주의</h2>
+    <ul>
+      <li>⚠️ 찰흙→실사 문서는 모든 문안에 <code>Kodak Portra 400, visible film grain</code>을 넣고 후반에도 잔 노이즈를 얹음 ↔ 기존 학습("그레인은 언캐니를 가릴 뿐, 영상에서 깜빡임·고정 노이즈 유발 가능") — 결과 영상 2편(F1·전투기)에선 깜빡임이 눈에 띄지 않았지만 프레임 몇 장만 봄</li>
+      <li>"Exact Video"는 아트리스트 화면의 이름. 회색 영상의 카메라 길까지 그대로 따라오는 모드라고 함. 힉스필드의 Seedance 2.5에 같은 모드가 있는지는 미확인(Seedance 기본 @Video 참조는 움직임만 참고하는 쪽에 가까움)</li>
+      <li>음악: 생성 프롬프트엔 No music(사용자 방식과 같음), 음악은 후반에 따로 생성해 붙임 — 생성 단계 규칙과 충돌하지 않음</li>
+      <li>찰흙은 30fps로 굽고 최종은 24fps. 기존 프리비즈 스킬은 "매 프레임 키(BEZIER)", 이 문서는 "키 + 캣멀롬 곡선 + 미세 손떨림 노이즈" — 둘 다 끊김 방지 목적이라 충돌은 아님</li>
+      <li>VectorCraft는 검색으로 확인되지 않음(작성자가 "설치 방법을 따로 정리했다"고 했으나 링크 없음). 라벨 교체 결과는 작성자 시연 영상 기준</li>
+      <li>chrome-devtools-mcp "깃허브 별 5.9만 개"는 글 작성자 숫자, 저장소는 열어 보지 않음</li>
+    </ul>
+  </aside>
+
+  <aside class="note">
+    <h2>10차 링크: 반례·주의</h2>
+    <ul>
+      <li>⚠️ 94번(프리비즈를 모자이크·블러로 망가뜨려 넣기) ↔ 86·87번(깨끗한 회색 찰흙 + Exact Video, 연기 등은 모양을 단순하게). 둘 다 "모델이 참조 모양을 그대로 따라 그린다"는 같은 문제를 다른 방법으로 풂 — 정밀한 카메라 길이 중요하면 87번, 실사 디테일이 중요하면 94번. 같은 장면 비교는 아직 없음</li>
+      <li>⚠️ 96번 작성자는 고친 이미지를 Seedance 2.5의 <b>마지막 장면(끝 프레임)</b>으로 넣어 15초 영상을 만듦 ↔ 사용자 방식(시작/끝 프레임 안 씀, @Image 레퍼런스만). 끝 프레임 대신 @Image 레퍼런스로 바꿔 쓸 것</li>
+      <li>94번 문안은 마지막에 <code>35mm film grain</code>을 넣음 — 9차의 그레인 주의와 같은 쟁점</li>
+      <li>95번 뎁스맵이 Seedance 2.5에 어떤 칸(영상 참조/이미지)으로 들어갔는지는 글에 없음. 데모 영상 판독상 뎁스맵 영상을 움직임 참조로 쓴 것으로 보임(추정)</li>
+      <li>97번 카메라 무빙 20종 목록은 65·83번과 중복 — 새로 넣은 것은 용도 묶음과 쓰는 요령만</li>
+      <li>angleref.com 사진은 하루 무료 검색 7회, 사진 사용권은 약관을 확인하지 않음 — AI 레퍼런스로 넣기 전에 확인 필요</li>
+    </ul>
+  </aside>
+
+  <aside class="note">
+    <h2>11차 링크: 반례·주의</h2>
+    <ul>
+      <li>⚠️ 105번 템플릿은 네거티브 목록이 길다(face redraw, instant snapping blinks … subtitles) ↔ 2026-11-17 부정문 조사·Seedance 2.5 테스트(부정어가 오히려 그 대상을 부를 수 있음). Seedance에선 긍정형 묘사를 우선하고 네거티브는 짧게</li>
+      <li>105번 ①은 grain 금지, 94번 등은 35mm film grain 추가 — 2D 일러스트(지글거림 방지)와 실사(필름 질감)는 목적이 달라 충돌 아님. 실사에선 9차의 그레인 주의 유지</li>
+      <li>103번은 PJ Ace 말을 번역한 2차 정보, 직접 비교 없음. 11번(조명을 먼저 텍스트로 고정)과 함께 쓰면 됨 — 이미지에 구운 조명과 글의 조명이 다르면 이미지 쪽이 이길 수 있음</li>
+      <li>103번의 "감정 단어 대신 눈썹·눈·입 움직임을 적어라"는 기존 연기 규칙(cinema-director 채널 서술)과 중복이라 번호를 따로 두지 않음</li>
+      <li>104번 "이전 결과를 잇지 말고 원본 기준"은 scenario-labs 노트와 같은 원칙(중복 보강). 사용자 방식(시작/끝 프레임 안 씀, @Image 레퍼런스)과 일치</li>
+      <li>102번 효과는 작성자 말뿐이며 비교 영상 없음. 대사 발음·언어 제어는 별개(Seedance 대사 언어 강제 규칙 사용)</li>
+      <li>101번 프롬프트는 이미지 편집(장소 사진 + 제품 렌더) 기준. 영상에선 제품 이미지 참조에 같은 "렌더 룩 금지" 줄을 붙이는 정도로만 확인 필요</li>
+    </ul>
+  </aside>
+
+  <aside class="note">
+    <h2>12차 링크: 반례·주의</h2>
+    <ul>
+      <li>⚠️ 109번 파이프라인은 Seedance로 360° 영상을 뽑음 — 사용자 방식(시작/끝 프레임 안 씀)과 충돌하지 않음(정면 이미지를 @Image 레퍼런스로 쓰면 됨). 결과 폴리곤 수는 작성자도 "아주 많음"이라고만 함, 눈·입·표정은 아직 연구 중</li>
+      <li>110번 FACS 스킬은 게시글 설명만 확인, ZIP 내용은 받지 않음(다운로드는 사용자 확인 필요). 기존 규칙(감정 단어 대신 눈썹·눈·입 움직임)과 방향 같음 — AU 번호가 Seedance에서 실제로 먹히는지는 비교 없음</li>
+      <li>112번은 판매 상품(전자책) 홍보 글, 113번은 CapCut 광고. 효과 수치·비교 없음</li>
+      <li>111번은 ChatGPT 이미지 기준 소개, 예시 이미지 3장은 작은 썸네일이라 열어 보지 않음</li>
+      <li>@slamslam__ "로컬 AI 공부법"은 LLM 서빙(Ollama·vLLM·양자화·TTFT/TPOT·배치) 내용이라 항목화하지 않음. 영상 생성에 남는 것은 "속도보다 VRAM"(중고 RTX 3090 2대 = 48GB) 정도</li>
+    </ul>
+  </aside>
+
+  <aside class="note">
+    <h2>13차 링크: 반례·주의</h2>
+    <ul>
+      <li>116번은 결과 영상(프레임 2장)만 봤고 파이프라인은 비공개 — 댓글의 "3D 블로킹보다 나은 점?", "스플랫 직접 찍었나?" 질문에 답이 없음. 4D 스플랫을 만들려면 실제 연기 촬영(다중 카메라 등)이 필요할 수 있어 회색 찰흙(86번)보다 준비가 무거움</li>
+      <li>116번 스플랫은 "사생활 보호용으로 일부러 흩뜨렸다"고 적혀 있음 — 그래도 실사 결과가 나온 점은 94번(프리비즈를 일부러 망가뜨려 넣기)과 같은 방향의 사례. 흩뜨리지 않은 원본과의 비교는 없음</li>
+      <li>117번 papercraft는 실사가 아니라 종이 디오라마 룩이고 결과물은 코드(three.js) 렌더. 실사 목표와는 거리가 있어 광고의 스타일 컷·타이틀·인서트용으로만 후보</li>
+      <li>61번에 붙인 @inner.builder 사례(Gemini Neon, 사진 1장 → 블렌더+코드 16초)는 원본 IP 캐릭터를 쓴 데모. 프롬프트·코드는 공개되지 않았고 댓글은 로그인 벽으로 일부만 확인</li>
+      <li>항목화하지 않은 것: @slamslam__ Gemma4 31B 서빙 최적화(양자화·KV 캐시·병렬화·spec decode 등 LLM 서빙 이야기), @thisispearway 페어타입워크(한글 폰트 제작 도구 — 직접 볼 링크에만 추가)</li>
+    </ul>
+  </aside>
+
+  <aside class="note">
+    <h2>14차 링크: 반례·주의</h2>
+    <ul>
+      <li>⚠️ 118~120번은 MAGI-2 기준(Higgsfield 공식 블로그). ✅ 결정(2026-12-10): "컷 시퀀스 ≤ 15초"는 엔진별 예외로 정리 — MAGI-2는 공식 가이드대로 30초까지 시간 지정 샷 리스트 허용, Seedance 2.5는 15초 기본 + 30초 컷 시퀀스는 재시도 3~7회·예비 구간 1개를 감수할 때만(PJ Ace·HWANDO·커플 브이로그 사례), 그 밖의 엔진은 15초 유지. cinema-director에 반영 제안. 예시 7은 시작/끝 프레임 방식이라 사용자 방식(@Image 레퍼런스만)과 다름 — 사람이 실제 출구로 나가게 하는 원칙만 가져옴</li>
+      <li>⚠️ MAGI-2 가이드는 모든 프롬프트에 사운드 줄을 넣으라고 함(없으면 모델이 음악을 고름). 사용자 기본 규칙(음악 없음·환경음 집중)과 같은 방향이지만 Seedance에서도 같은지는 비교 없음</li>
+      <li>✅ 결정(2026-12-10): 121·122번은 Happy Wan 전용으로 취급 — 얼굴 정체성 처리는 엔진마다 달라 Seedance 2.5 비교 테스트도 하지 않음. 122번은 작성자가 팁 1번까지만 올렸음(로그인 상태로 재확인). 볼 홍조는 작성자도 못 잡았다고 함</li>
+      <li>124번 카메라 30종 목록은 DM 제공이라 받지 않음. 릴스 프레임 3장만 확인, 각 장면에 쓴 기종명은 화면에 없음</li>
+      <li>126번 BEN3 라이선스 미확인. 128번은 Claude Code 기능 소개 게시물 — 반대 의견 댓글 있음, 직접 확인 전 규칙으로 쓰지 않음</li>
+      <li>열람 불가·항목화 안 함: @jumy0ung 게시물(invalid_post — 삭제 또는 비공개), 인스타 @yonghao_infj 릴스(일상 영상, AI 제작 내용 없음), @ahnd_94 본문 영상 2개(BEN3 관련 답글만 확인, 본문 영상은 화면에 안 불러옴)</li>
     </ul>
   </aside>
 
@@ -167,7 +250,48 @@ code { background:var(--code-bg); border:1px solid var(--line); border-radius:4p
       <li><a href="https://www.instagram.com/reel/Df_5F6gytTL/">카메라 렌즈 20가지 릴스</a> — 렌즈 이름 목록과 예시 장면(63번)</li>
       <li><a href="https://www.instagram.com/reel/Dfwcx37RMd6/">영화 조명 34가지 릴스</a> — 캡션에 30종 설명, 영상에 34종(64번)</li>
       <li><a href="https://m.blog.naver.com/PostView.naver?blogId=cutovenai&amp;logNo=224485953949">실사 인물 리얼리즘 가이드 (네이버 블로그 cutovenai)</a> — Seedream 5.5·Nano Banana 2.1·Seedance 2.5, 나이대별 인물 프롬프트 4종 + 빈칸 템플릿 + 체크리스트(67~72번)</li>
+      <li><a href="https://www.instagram.com/p/Df9WFPSkwsM/">구도 16가지 (@youngfilm25)</a> — 슬라이드 4장에 이름·효과·예시 전부 있음(73번). DM 자료는 받지 않음</li>
+      <li><a href="https://app.notion.com/p/AI-20-41ffd99f0e5f812680fcdc72a35c06f8">렌즈 20가지 프롬프트 (프롬왓 Notion)</a> — 렌즈별 영어 프롬프트 + 문제 해결(74번)</li>
+      <li><a href="https://app.notion.com/p/34-414fd99f0e5f814490e9decb8de915d3">조명 34가지 코드 프롬프트 (프롬왓 Notion)</a> — 리라이트 뼈대 + LIGHTING 문단 34개(75번)</li>
+      <li><a href="https://app.notion.com/p/Prompt-What-d60fd99f0e5f8295a94781c6fd0e9948">프롬왓 Notion 자료실</a> — 공개 가이드 약 270개(카메라 무빙 20, Seedance 프롬프트 바이블 등)</li>
       <li><a href="https://www.instagram.com/reel/Dfwl65KyzNq/">카메라 무빙 20가지 릴스</a> — 같은 인물·장소로 무빙만 바꾼 비교(65번)</li>
+      <li><a href="https://app.notion.com/p/418fd99f0e5f81e787c5f915fdb60269">드리미나 캔버스 립스틱 광고 만드는 법 (프롬왓 Notion)</a> — 레퍼런스 사진 2장 + 5초 영상 칸 3개 프롬프트 원문(76·79·85번)</li>
+      <li><a href="https://app.notion.com/p/10-AI-PJ-Ace-419fd99f0e5f811aaad0d6a4c785ae06">PJ Ace AI 영화 제작 순서 (프롬왓 Notion)</a> — 재료 시트·21:9 장소·슬레이트 첫 줄·이미지 역할 한 줄(78·81·84번)</li>
+      <li><a href="https://app.notion.com/p/2-5-415fd99f0e5f810c82edfc96177ac937">씨댄스 2.5 커플 브이로그 30초 (프롬왓 Notion)</a> — 2패널 시트·장소 3장·30초 영상 프롬프트 원문(77·80번)</li>
+      <li><a href="https://app.notion.com/p/Seedream-5-5-415fd99f0e5f81a486f8c18b0c96a277">Seedream 5.5 가이드 (프롬왓 Notion)</a> — 투명 배경 프롬프트 6, 이어 고치기 예시 7, 실사 사진 프롬프트 6(82번)</li>
+      <li><a href="https://app.notion.com/p/AI-20-41efd99f0e5f81d38cfde2d05149c2a5">카메라 무빙 20가지 프롬프트 (프롬왓 Notion)</a> — 무빙별 영어 문장 + 문제 해결(83번)</li>
+      <li><a href="https://www.threads.com/@kkka.kkka8/post/DgE26RVCKR5">AI 제품컷 라벨 글자 교체 (@kkka.kkka8)</a> — 지우기 → 실제 라벨 얹기 → 8×12 메시로 곡률 맞추기 시연 영상(90번)</li>
+      <li><a href="https://docs.google.com/document/d/1v9-WZLG2D3oZDiZBnCm5hEayOGOFpRyrB2SzPlur_4k/edit">블렌더 찰흙을 실사 원테이크로 — 복붙용 프롬프트 (페이퍼로지)</a> — 0~4단계 전체 지시문, 문안 틀, ffmpeg·음악 숫자(86~89·91·92번)</li>
+      <li><a href="https://youtu.be/NwLzmB-co1s">클로드로 GTA같은 3D세상을 만들었습니다 (페이퍼로지 유튜브)</a> — 제작 과정·비용 설명. 프롬프트는 위 문서와 paperlogy.blog 자료실</li>
+      <li><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">chrome-devtools-mcp (구글 공식)</a> — 크롬 콘솔·네트워크·성능 확인 MCP(93번, 저장소는 열어 보지 않음)</li>
+      <li><a href="https://github.com/NomaDamas/CozyClay">CozyClay (GitHub)</a> — 브라우저 프리비즈 도구, Export → AI video reference(모자이크·블러 참조 영상 + prompt.txt). AGPL-3.0, <code>npx cozyclay</code> 또는 cozyclay.org(94번)</li>
+      <li><a href="https://www.threads.com/@d0yunha/post/DgNVqfOgN7e">프리비즈를 Seedance에 먹이는 법 (@d0yunha)</a> — 약한 모자이크 vs 모자이크+블러 결과 4분할 비교 영상(94번)</li>
+      <li><a href="https://www.threads.com/@brave_vista_/post/DgJuKgCD_0O">뎁스맵 배경 합성 5단계 (@brave_vista_)</a> — 원본·뎁스맵·합성 비교 영상(95번)</li>
+      <li><a href="https://www.threads.com/@kkka.kkka8/post/DgMAa-2CAde">제품 실제 크기 프리비즈 (@kkka.kkka8)</a> — before/after 3컷 + Seedance 15초(96번)</li>
+      <li><a href="https://angleref.com/">Angle Ref</a> — 머리 6.5만 장을 요·피치·롤 각도로 검색(포즈·손·동물도). 얼굴 5각도 시트·캐릭터 element 각도 참고용. 무료 하루 7회, PRO 유료</li>
+      <li><a href="https://flana.uk/p/d9pe7xr5">제품 렌더 → 실사 합성 프롬프트 원문 (@rlarjsdnxx, Flana)</a> — 101번</li>
+      <li><a href="https://www.threads.com/@doctor_aidee_official/post/DgUjB7Lk4S2">이미지·캐릭터시트·영상 프롬프트 템플릿 북 (@doctor_aidee_official)</a> — 105번, 본문+답글 두 덩어리</li>
+      <li><a href="https://www.threads.com/@darkcommis/post/DgWTtf-jvKi">AI 영상 연출 원칙 02편 프레임 카드 영상 (@darkcommis)</a> — 106번, 카드 05~08</li>
+      <li><a href="https://www.threads.com/@sorigrim.luv/post/DgRMA7XlV9R">발화 참조 예시 영상 (@sorigrim.luv)</a> — 102번, 전신+얼굴 2분할</li>
+      <li><a href="https://www.threads.com/@tlvcdesigns/post/DgO_AJRD0dq">DSLR 종이 질감 10장 공유 글 (@tlvcdesigns)</a> — 107번, 구글 드라이브 링크는 글 안에 있음</li>
+      <li><a href="https://drive.google.com/drive/folders/1yPrnVMQ7BKquyOfxgL7WJ3ZZAAMmDe1K">FACS 표정 연기 스킬 (구글 드라이브, @over_thegloria)</a> — 110번, Claude·ChatGPT·Gemini용 ZIP</li>
+      <li><a href="https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer">Ming-Image-0.2-Design-Layer (Hugging Face)</a> — 114번, 레이어 분리, MIT</li>
+      <li><a href="https://github.com/wrong-nebula/forma">Forma</a> · <a href="https://github.com/LuminaBench/lumina-sfx">lumina-sfx</a> · <a href="https://github.com/Nyxera0x/blueprint">blueprint</a> · <a href="https://github.com/mocasus/unprompted">unprompted</a> · <a href="https://github.com/oil-oil/oil-slide">oil-slide</a> — 115번, 저장소는 열어 보지 않음</li>
+      <li><a href="https://www.threads.com/@leerness/post/DghmRgokq-Y">대머리빔 3D 캐릭터 파이프라인 (@leerness)</a> — 109번, 작성자 답글에 주의점·도구 비교</li>
+      <li><a href="https://www.threads.com/@hannie.on_/post/DghqqVQkVME">뎁스맵 배경 교체 전·후 비교 (@hannie.on_)</a> — 108번, 전/뎁스맵/후 3분할 이미지</li>
+      <li><a href="https://studio.tripo3d.ai">Tripo Studio</a> — 109번 비교 대상, 3D 생성(몸·머리·헤어 분리)</li>
+      <li><a href="https://www.threads.com/@kakudrop/post/DgnNZ5-kwxW">4D 가우시안 스플랫 프리비즈 → Seedance 2.5 (@kakudrop)</a> — 116번, 위(스플랫)·아래(결과) 2단 비교 영상 30초</li>
+      <li><a href="https://github.com/xikhar/papercraft">papercraft 스킬 (xikhar/papercraft)</a> — 117번, MIT, <code>npx skills add xikhar/papercraft</code>. 원 게시물 <a href="https://www.threads.com/@experiment_base/post/DglgujxiQXL">@experiment_base 오디세이 영상</a></li>
+      <li><a href="https://www.threads.com/@inner.builder/post/Dgl9L9jD6YF">사진 1장 → 블렌더+코드 16초 불꽃축제 (@inner.builder)</a> — 61번 사례, Gemini Neon</li>
+      <li><a href="https://work.peartype.kr">페어타입워크</a> — 무료 한글 폰트 제작 도구(실시간 공동 작업·메신저), 컴포넌트 351개로 11,172자 조합. 광고 타이틀용 자체 서체를 만들 때 후보(@thisispearway 소개, 사이트는 열어 보지 않음)</li>
+      <li><a href="https://higgsfield.ai/ko/blog/magi-2-prompt-guide-10-prompts-and-settings-that-work">MAGI-2 프롬프트 가이드 10가지 (Higgsfield 공식)</a> — 118~120번, 대사·폴리·앰비언스·제품·인물·카메라 무브+음악·전환·정지 이미지·3샷·30초 원테이크 예시 전문</li>
+      <li><a href="https://huggingface.co/PramaLLC/BEN3">BEN3 (Hugging Face)</a> — 126번, 배경 제거, ComfyUI 노드</li>
+      <li><a href="https://www.threads.com/@bihyeonsil_station/post/Dgs3V-rE4wc">얼굴 고정 전·후 비교 + 얼굴 전용 6칸 시트 (@bihyeonsil_station)</a> — 122번</li>
+      <li><a href="https://www.threads.com/@bihyeonsil_station/post/DgsuUZBk5-D">얼굴 크롭 + 캐릭터 시트 19초 라이브 클로즈업 (@bihyeonsil_station)</a> — 121번, 작성자 답글에 영어 프롬프트</li>
+      <li><a href="https://www.threads.com/@timeless.studio.kr/post/Dgts8MjmTpm">RIFE 로컬 보간 원본 vs 60fps (@timeless.studio.kr)</a> — 125번</li>
+      <li><a href="https://www.threads.com/@tomas.sakro/post/Dgs7WR5Dssq">Google Flow + Nano Banana 3 영역 선택 편집 영상 (@tomas.sakro)</a> — 127번</li>
+      <li><a href="https://www.instagram.com/reel/DguGcStNE3k/">AI 영상별 카메라 기종 비교 릴스 (@cutoven.ai)</a> — 124번, 30종 목록은 댓글→DM</li>
+      <li><a href="https://www.threads.com/@notfunny_810">(전)스토리보드 아티스트의 AI 영상 연출 조언 연재 (@notfunny_810)</a> — 정기 팔로우 대상. 180도·30도 법칙, 카메라 홀드, 앵글의 힘, 아이라인 매치, 더블 액션, 스크린 디렉션(FI/FO 포함). 조언 3·5는 로그인 필요로 미확인. 손그림 스토리보드 예시 포함</li>
     </ul>
   </aside>
 </main>
@@ -192,7 +316,26 @@ const D = [
   [44,"n","편집은 \"change only X\"처럼 바꿀 것 하나와 보존할 것(정체성·형상·레이아웃·조명·라벨)을 같이 적고, 한 번에 하나씩 수정 — 이전 출력을 다음 입력으로 넘기고 보존 조건은 다시 적기. 레퍼런스는 번호와 역할(피사체·스타일·의상·배경)로 지정하고 어떻게 합칠지 설명. 일부가 픽셀 단위로 그대로여야 하면 승인된 수정분만 원본에 합성 (OpenAI Image prompting 문서, GPT Image 2.6 기준)"],
   [50,"n","사진을 화풍으로 바꿀 때는 `keep the exact same pose, clothes, and objects`로 바꾸지 않을 것을 먼저 고정하고, 스타일은 선·색·배경 단위로 분해 — 예: 굵은 검은 외곽선, 평면 벡터, 최소 디테일, 흰 배경, 검은 머리·신발, 단순화한 얼굴, 머리 근처 작은 강조선 2~3개(Notion풍 흑백 일러스트). 소개된 프롬프트는 AI가 결과 이미지를 보고 역추출한 것이라 작성자의 공식 프롬프트가 아님"],
   [56,"n","인물 레퍼런스로 정지 이미지 대신 얼굴이 360° 도는 7초 턴어라운드 영상을 넣으면 턱·광대 입체감과 옆모습의 코 높이가 더 유지됐다는 비교 후기(영상 레퍼런스라고 크레딧이 더 들지는 않았다고 함). 턴어라운드는 @Image 1(3/4 얼굴)+@Image 2(뒷머리 모양만, 질감·옷·배경은 가져오지 않음)로 만들고, 회전 속도(초당 약 51°)와 1.75초 간격 각도 체크포인트, 모든 각도에 적용되는 코·중안부 비율 고정 문단을 둠. 실제 결과는 지시보다 회전이 약 1초 늦어 끝 프레임이 정면이 아니라 3/4에서 끝남 (@yeon_ziip, 비교는 작성자 판단)"],
-  [57,"n","같은 캐릭터로 영상과 포스터를 함께 만들 때는 이미지 모델 대신 본편 영상 모델에서 프레임을 꺼내는 방식 — 레퍼런스를 넣고 카메라·인물 움직임을 고정한 4초 '정지 영상'을 생성 → 마음에 드는 프레임 추출 → 업스케일 → 제목·로고 합성. Higgsfield 테스트(캐릭터 이미지 9장, 모델별 10회)에서 이미지 모델 2종(GPT Image 2.6, Nano Banana Pro)은 20개 모두 화풍이 달라졌고 Seedance 2.5는 10개 모두 유지됐다고 소개됨. 특정 애니 장면 하나로 한 테스트라 일반화는 미검증 (@tab.was.here 요약)"]]],
+  [57,"n","같은 캐릭터로 영상과 포스터를 함께 만들 때는 이미지 모델 대신 본편 영상 모델에서 프레임을 꺼내는 방식 — 레퍼런스를 넣고 카메라·인물 움직임을 고정한 4초 '정지 영상'을 생성 → 마음에 드는 프레임 추출 → 업스케일 → 제목·로고 합성. Higgsfield 테스트(캐릭터 이미지 9장, 모델별 10회)에서 이미지 모델 2종(GPT Image 2.6, Nano Banana Pro)은 20개 모두 화풍이 달라졌고 Seedance 2.5는 10개 모두 유지됐다고 소개됨. 특정 애니 장면 하나로 한 테스트라 일반화는 미검증 (@tab.was.here 요약)"],
+  [76, "n", "광고 레퍼런스 사진 2장 기준(@prompt_what 립스틱 광고) — 모델은 무늬 없는 단색 배경 전신에 의상·메이크업까지 입혀 생성(영상이 배경까지 따라 하는 것 방지, 장면마다 의상 바뀜 감소). 제품 각인 글자는 `small elegant uppercase serif`처럼 짧고 또렷하게 적어 접사에서도 뭉개지지 않게. 영상 칸에서 부르는 순서가 곧 @Image 번호 — 순서가 바뀌면 사람과 제품이 뒤바뀜"],
+  [77, "n", "2패널 인물 시트(@prompt_what 커플 브이로그) — 21:9 한 장, 왼쪽 58% 정면 전신(9등신, 빈손, 차렷), 오른쪽 42% 얼굴 확대(패널 높이의 75~80%, 무표정 정면). 영상에서는 `Use the white sheet only for identity and outfit; ignore its white background and panel layout.` 영상에서 바뀌면 안 되는 소품(머리핀·시계·목걸이)은 시트 OUTFIT 문단에 빠짐없이. 얼굴이 바뀌면 영상보다 시트를 다시 뽑는 쪽이 싸다"],
+  [78, "n", "참고 이미지마다 가져올 것 한 줄(PJ Ace, 10만 달러 AI 영화) — 장소: `Mechanic bay, the AUTHORITATIVE location. Architecture, materials and lighting only, not the framing.` / 인물: `Look reference only, match the sheet exactly` / 목소리: `Voice only`. 이미지 8장을 넣어도 한 장이 맡은 일이 정해져 있으면 서로 다투지 않음"],
+  [86, "n", "블렌더 회색 찰흙으로 움직임만 정하고 실사는 AI가 입힘(@paperlogy_life, 아트리스트 Seedance 2.5) — 영상 참조는 Workbench 회색 렌더(빛 STUDIO, 색 MATERIAL, 그림자 끔, cavity 켬, AA 8). 색·질감 입힌 3D 렌더를 넣으면 게임 화면처럼 나오고, 그림자를 켜면 계단진 그림자 가장자리가 실사로 옮겨 감. 회색 값으로만 구분: 주인공 0.17 / 바다·땅 0.26 / 바위·건물 0.4 / 하늘 0.72 / 불꽃 0.96 / 구름 0.97. 기준 이미지는 주인공이 든 판과 주인공 없는 배경 판을 따로(주인공 판에 글자·표식이 잘 찍혀서)"],
+  [87, "n", "회색 영상 참조를 넣을 때 덩어리마다 실제 이름을 붙임 — `In it the dark [shape] is the hero [vehicle], the pale cones are [flames], the flat dark plane is [the sea] … Take nothing else from it … Follow its intent, not its exact keyframes`. 이름이 없으면 회색 덩어리가 그대로 나옴. 연기·물·증기는 `위치와 시각만 따르고 모양은 따르지 말 것` + 보여야 할 모습을 긍정문으로(유리처럼 매끈·반투명, 앞 가장자리 날카롭고 뒤로 흩어짐). 찰흙 단계에서도 연기는 얇고 매끈하게(울퉁불퉁하면 실사에서 솜뭉치)"],
+  [94, "n", "3D 프리비즈를 영상 참조로 넣을 땐 일부러 망가뜨림(@d0yunha, CozyClay + Seedance 2.5) — 약한 모자이크만 넣으면 각진 3D 건물까지 그대로 그려짐. 4프레임마다 1장은 가벼운 모자이크(가로 96칸), 3장은 프리비즈가 계속 재생되는 위에 강한 블러(가로 32칸, 1280px 기준 가우시안 σ25), 컷마다 주기 다시 시작(컷 첫 장은 읽히게). 결과: 카메라·컷·동선은 지키고 회색 마네킹 생김새·굳은 자세는 안 따라옴. 문안에서 이 영상을 `badly compressed low-resolution copy of the film … compression damage, not part of the scene. Recover the original film behind it` 라고 한 번만 부름. Seedance 2.5 영상 참조 2~30초"],
+  [95, "n", "실사 소스의 배경만 바꾸는 VFX(@brave_vista_, 무대 춤 → 사막 도로) — ① Seedream 5.5로 합성된 최종 키 컷 ② 다빈치 리졸브로 원본의 뎁스맵 ③ 키 컷 + 뎁스맵을 Seedance 2.5에 함께 넣어 영상 ④ 색보정으로 인물·배경 톤 맞추기 ⑤ 프리미어 편집. 머리카락까지 살리려면 원본 전체가 아니라 인물만 먼저 마스킹한 영상에서 뎁스맵을 뽑음. 작성자 비교로는 다른 AI 뎁스맵 도구보다 리졸브가 나았음"],
+  [96, "n", "제품 크기 고정은 프리비즈에서 cm로(@kkka.kkka8, Claude Code + Blender + Higgsfield) — 얼굴·손·제품을 실제 cm 크기로 배치한 프리비즈 + 모델 원본 사진을 NB Pro에 같이 넣어 실사화. 크림 폭이 동공 거리의 1.65배 → 1.1배(실제 비율)로 맞춰짐. 손에 든 컷은 손과 통이 같이 커지므로 프리비즈에서 0.75배로 미리 줄임. 댓글 팁: 제품 실측 3개(지름·높이·뚜껑 폭)를 컷마다 문안에 숫자로, 비율 기준은 하나만(얼굴 폭 또는 동공 거리), 손가락 걸리는 위치 고정, 검수는 픽셀로 제품 높이/얼굴 길이 비율을 재서 기록, 라벨은 정면·측면 원본 2장 미리 잘라 두기"],
+  [101, "n", "제품 합성에 렌더 이미지를 넣을 땐 렌더 룩을 금지(@rlarjsdnxx) — 쇼핑몰 렌더를 넣으면 새하얀 색·스튜디오 조명·칼 같은 엣지까지 따라와 제품이 떠 보이고 정면으로 서고 카운터에 반사가 생김. 문안: `the reference is a clean e-commerce render; do not copy its render look. The product is a real object photographed by the same phone in this room` + 창 쪽 면은 밝고 반대쪽은 그늘, 색은 실내광에 살짝 죽음, 재질(무광 코팅 종이·모서리 닳음), `Same noise, slight JPEG compression and dynamic range as image 1`, 접지 그림자는 부드럽게·반사 없음. 실측(cm)과 차지 비율(화면 아래 1/3), 놓인 각도(가장자리에서 약 20도, 광고처럼 줄 맞추지 않음)도 적음. 장소 사진(@Image 1)은 그대로 두고 카메라를 당겨 제품을 크게"],
+  [102, "n", "발화 참조 = 캐릭터 음성 유지(@sorigrim.luv, Seedance 2.5) — 캐릭터마다 왼쪽 전신(회색 배경) + 오른쪽 얼굴 클로즈업이 말하는 2분할 영상을 한 번에 만들어 두고, 본편에 그 영상을 그대로 영상 참조로 넣음. 작성자: 목소리 유지용이며 발음과는 무관, 음성이 섞이는 일은 비교적 적음"],
+  [103, "n", "Seedance는 글보다 레퍼런스 이미지를 더 따름(@promania_ai, PJ Ace 노하우 번역) — 렌즈 느낌·조명(역광, 깊은 그림자)을 이미지에 먼저 구워 두고 그 이미지를 참조로 붙임. 순서: 얼굴·의상 고정 캐릭터 시트 → 배경 이미지 → 조명 이미지 → 프롬프트는 맨 마지막"],
+  [104, "n", "캐릭터가 3~4번째 클립부터 딴사람이 되는 이유는 체이닝(@backroom2606, 원문 X) — 앞 클립 끝을 다음 클립 시작에 붙이면 오차가 쌓임. 매 클립 원본 MASTER 얼굴 + 시트를 다시 넣음. 준비: 나이·얼굴·고정 의상·색 3~4개·특징 1~2개로 40~60단어 정체성 블록을 파일로 고정 → 4뷰+표정 3+전신 1 시트를 4~8번 뽑아 1장을 MASTER(수정 금지) → 얼굴 클로즈업·전신·측면 3장 잘라 두기. 장면 이미지로 먼저 검수(얼굴·옷·체형·특징·불필요한 인물/물건)하고 통과한 것만 영상화, 클립은 3~5초·액션 1개, 튄 클립만 다시. 폴더: /MASTER · /SHEET · 정체성.txt · 스타일.txt · /장면들"],
+  [108, "n", "원근이 안 맞아 타협했던 컷은 뎁스맵으로 배경만 다시(@hannie.on_, 지크 뎁스맵) — 인물 뎁스맵을 유지한 채 배경을 궁 지붕 → 처형장으로 바꿔 인물·의상·표정은 그대로, 배경 원근만 새로 맞춤. 프리비즈로도 안 되던 컷을 살림. 댓글: 9:16 리프레임·확대컷에서 특히 유용. 95번(리졸브 뎁스맵 + Seedance)과 같은 계열"],
+  [109, "n", "AI만으로 실사 3D 캐릭터 만들기(@leerness, Blender MCP) — 정면 이미지 1장 → '대머리' 버전 이미지(털 모디파이어로 머리카락을 심으려면 민머리가 필요) → Seedance 등으로 민머리 360° 영상 → 영상에서 깊이맵 추정해 클레이 메시 → 피부 요철 정리 → 멀티뷰 텍스처 투영(Multi-view Texture Projection)으로 모든 각도 피부 → 눈알 분리(굴리기용)·구강 구조 → 눈썹·속눈썹 모디파이어 → 모발. 몸은 공개 에셋을 조정하는 게 가장 쌈. 주의: 깊이맵이 빵떡처럼 뭉개지는 각도가 있으니 얼굴선이 정상인 기준 각도를 직접 골라 지정. 작성자 비교로 Tripo·Hitem3D 초기 결과보다 이미지·영상 기반 깊이맵이 더 사실적. 같은 날 @kamanbi23은 Tripo로 몸 + 민머리 + 헤어를 따로 뽑아 합치는 중(목·얼굴 표면은 아직 불안정)"],
+  [119, "n", "레퍼런스마다 '무엇을 정하고 무엇은 정하지 않는지'를 적음(Higgsfield MAGI-2 공식 가이드) — 인물: `The references set her identity only, not the location, light or camera.` 얼굴은 @Image 1·2, 의상은 @Image 3처럼 한 장에 역할 하나. 제품: `The references do not set the background, the pedestal or the light` + 라벨 잠금(돌아갈 때 종이처럼 원근만 줄고 글자는 휘거나 바뀌지 않음). 영상 참조: `copy its camera path, height, speed and timing … Do not copy its road, trees, fields, light or colors.` 레퍼런스 세트는 한 의상·비슷한 조명·여러 각도(인물 정면·3/4·전신 / 제품 정면·측면·디테일 1). 첫 프레임 배치는 가로 위치를 % 범위로(`the campfire … x 65% to 90%, lower third`), 끝에는 짧은 `POSITIVE LOCKS:` 목록(누가 어느 쪽, 렌즈를 보지 않음, 같은 소품)"],
+  [121, "n", "얼굴 크롭을 주 정체성으로, 시트는 옆모습 보정용(@bihyeonsil_station, Happy Wan 19초 라이브 클로즈업) — 레퍼런스 2장: @얼굴(시트에서 정면 얼굴만 자른 무보정 크롭) + @캐릭터 시트. 문장: 둘은 같은 사람, `Use the crop as the primary identity at every scale`, 고개를 돌릴 땐 시트의 3/4·측면으로 코·턱·볼을 맞춤, 쌍꺼풀 선·눈 사이 거리·자연스러운 비대칭·눈썹 높이·코 폭·윗입술/아랫입술 윤곽·턱 비율을 이름으로 나열, `avoid portrait beautification and facial reshaping`. 연출은 고정 카메라·정면 소프트광·머리 크기와 키라이트 위치 유지, 약 20°만 돌림. 구간: 0~5초 정면 고정 → 5~14.78초 같은 샷 안에서 약 20° 돌림 → 14.78초 노래에 맞춰 컷 하나로 처음 구도·머리 크기·빛으로 돌아옴(첫·끝 모음을 비교하기 쉽게). 립싱크: GPT 6.2 Astra에 곡 WAV와 가사를 주고 가사별 시작 초를 받음 → 19초만 잘라 오디오 참조로 → 프롬프트에 '0.17초에 첫 소절' 식으로 시각 지정. 결과 프레임(4초 정면·15초 돌린 컷)에서 얼굴이 비슷하게 유지됨. 인용 글(@ray89.story): '두 레퍼런스는 같은 사람' 연결 문장만 써도 Happy Wan 일관성이 꽤 해결됨. ⚠️ Happy Wan 전용 기법 — 얼굴 정체성 처리는 엔진마다 다르므로 Seedance 2.5 규칙으로 옮기지 않음(사용자 결정 2026-12-10). 시트 제작: 얼굴 Midjourney → 시트 GPT Image 2.6 → Seedream 5.5로 다시 보정"],
+  [122, "n", "얼굴 전용 6칸 시트를 전신 시트와 함께(@bihyeonsil_station, Happy Wan 15초 액션) — 전신 시트만 넣으면 얼굴이 너무 작아 눈이 가늘고 날카로워지고 입술이 얇아짐(머리색·옷·액세서리는 맞아도 딴사람). 얼굴만 6칸: 정면 / 좌우 비스듬 / 좌우 옆모습 / 뒷모습, 칸 사이 흰 여백 넉넉히(얼굴끼리 안 겹치게), 머리와 목까지만, 무표정·입 다묾. 추가 후 9~10초 큰 얼굴 구간에서 눈 크기·입술 모양이 시트와 같아짐, 볼 홍조는 아직 진함. 104번(MASTER 크롭 3장)·T3(얼굴 5각도)와 같은 방향의 영상 실측 사례. 작성자는 '효과 있던 5가지'라고 했지만 실제로는 1번만 올림(로그인 후 재확인). ⚠️ Happy Wan 전용 — Seedance 2.5로 옮기지 않음(사용자 결정 2026-12-10)"],
+  [127, "n", "Nano Banana 3 실사용 비교 — ① 원본 일러스트 → 정면 이미지 변환에서 GPT Image 2.6(Sunburst)은 특징이 조금씩 바뀌고 Nano Banana 3는 유지, 해상도↑·비용 약 절반, 파츠 분리(머리·옷·소품 낱개)가 한 번에 고품질(@yskim3271, Live2D 자동화 하네스) ② Google Flow + Nano Banana 3 영역 선택 편집: 물체 하나를 둘러 선택 → 프롬프트로 크기 변경(쥐를 고양이만큼)·위치 이동(그릇)·색 변경(초밥)·배경 떼어내기(민들레 PNG), 빛·질감 유지(@tomas.sakro 영상, 설명은 meta.ai 요약). T1 국소 편집의 도구 후보"],
+  [129, "n", "복셀 프리비즈(@bangcyrae_, Hyper Voxel Previz) — 보라색 복셀로 된 인물 움직임을 참조로 3D 캐릭터 결과 생성(좌 복셀·우 결과 2분할 영상). 작성자 결론: 3D·three.js·화이트 모델링·복셀 프리비즈는 시각화와 데이터 처리 방식만 다르고 결과는 비슷, 원하는 방식으로 쓰면 됨. 댓글: Antigravity로 만들었다는 답. 86번(회색 찰흙)·94번(망가뜨린 참조)·116번(스플랫)과 같은 계열 사례"]]],
  ["B","프롬프트 문장 설계",[
   [8,"n","한 컷 꼬리 문장 고정: `One continuous shot, no scene cuts.` + 소리는 별도 처리할 경우 `No dialogue, no music.`"],
   [9,"n","모호한 지시를 수치·버전·제약으로 바꾸기 (예: 5초 안에 전달, 3가지 버전+추천 이유, 50% 축소, N개 제안) — 메타프롬프트 지시문에도 동일 적용"],
@@ -212,7 +355,16 @@ const D = [
   [67,"n","실사 인물에서 AI 티가 나는 4곳(@cutovenai): ① perfect·flawless·4K·ultra realistic·masterpiece 같은 '완벽' 주문 → 광택 인형 피부 ② 피부 설명 없음 → 모공 없는 얼굴 ③ 사방에서 오는 빛 → 납작한 얼굴 ④ 표정 하나만 적음 → 굳은 미소. 품질 단어 대신 촬영 정보를 씀: `full-frame camera, 85mm, f/2.8, ISO 800, natural color, no retouching, no beauty filter`"],
   [68,"n","얼굴은 평범하고 조금 비대칭으로 — 장르를 `candid documentary photo`로 정하고 `an ordinary [직업], not a model, not an idol`을 넣음(없으면 얼굴이 계속 예뻐짐). 한쪽 눈이 조금 작음, 점 하나(화면 기준 좌/우), 옅은 다크서클, 옷에도 흠 하나(보풀, 삐뚤어진 깃, 늘어난 목선)"],
   [69,"n","피부 흠은 위치까지 단어로 — 'pores'보다 '코와 볼의 모공'. 세트: 코·볼 모공, 눈 밑 잔주름, 코 옆 붉은기, 옅은 수염 자국, T존 약한 유분, 턱선 솜털, 잔머리. 나이대별: 10~20대 잡티·여드름 자국·유분 / 30대 눈 밑 잔주름·수염 자국 / 40~50대 팔자·눈가 주름·기미·처지는 턱선(주름만 쓰면 '분장한 젊은 사람') / 60대+ 얇고 쭈글한 피부·깊은 주름·검버섯·성긴 머리. 여성은 `very light makeup with skin texture showing through`. 솜털은 역광일 때만 보이므로 빛 방향을 같이 씀"],
-  [70,"n","표정은 하나가 아니라 초 단위 순서 + 강도 숫자로 — 예: 굳은 미소(2) → 턱이 풀리며 코로 숨(4) → 한 번 깜빡이고 화면 밖 상대를 봄(5) → 입이 벌어지며 작은 웃음(6) → 진짜 웃음(8) → 손등으로 입 가림(9). 숫자를 계단처럼 올리면 감정이 차오르듯 커짐. 한국어 대사는 초당 6~7글자로 길이를 잡음(18글자 → 2.6초), 짧게 주면 말이 빨라지거나 잘림"]]],
+  [70,"n","표정은 하나가 아니라 초 단위 순서 + 강도 숫자로 — 예: 굳은 미소(2) → 턱이 풀리며 코로 숨(4) → 한 번 깜빡이고 화면 밖 상대를 봄(5) → 입이 벌어지며 작은 웃음(6) → 진짜 웃음(8) → 손등으로 입 가림(9). 숫자를 계단처럼 올리면 감정이 차오르듯 커짐. 한국어 대사는 초당 6~7글자로 길이를 잡음(18글자 → 2.6초), 짧게 주면 말이 빨라지거나 잘림"],
+  [79, "n", "구간별 화면 속 물건 목록(@prompt_what 립스틱 광고) — `Objects on screen per shot: 0.0–1.0s a velvet curtain and the woman; 1.0–2.2s the woman and one giant lipstick, the curtain gone; ...` 앞 장면 소품이 다음 장면에 남는 것을 막음. 접사 장면엔 맨 위에 `The output contains exactly one lipstick throughout`. 엔딩 제품 컷 끝에 `The upper third of the frame stays dark and empty`(문구 얹을 자리). 글자·배경음은 생성에서 빼고 편집에서 얹음"],
+  [80, "n", "폰으로 찍은 브이로그 STYLE 블록(@prompt_what) — handheld phone camera, natural breathing shake and small framing drifts, wide phone lens with slight edge stretch, quick digital punch-in zooms by thumb, brief autofocus hunts and auto-exposure shifts when the phone turns toward the bright sea, phone sharpening and compression texture. 한국어 대사는 읽는 소리대로 적기(AI → 「에이아이」) — 입 모양이 맞음. 마지막 동작을 정해 두면 30초가 뚝 끊기지 않음(강아지가 렌즈를 핥으며 끝)"],
+  [81, "n", "프롬프트 첫 줄을 촬영 슬레이트처럼(PJ Ace) — `[작품 - 장면번호 - EXT. 장소 - 시간대 - 장면 제목 - CAMERA C, 100mm - 28s - 11 CUTS - REAL TIME 24 FPS, NO SLOW MOTION - NATIVE 21:9 - v1]` 한 줄에 장소·카메라·길이·컷 수·속도·비율을 몰아 적음. 빠른 장면일수록 속도 조건을 숫자로"],
+  [82, "n", "Seedream 5.5 투명 배경·이어 고치기(바이트댄스 공식 예시) — 문장에 'transparent'와 '어디의 바깥'을 분명히(`keep the area outside each circle transparent`). 여러 개는 `Output each character as a separate image` / `each on a separate layer`. 사진에서 떼어 내기: `Extract the flamingo from the image and output it as a separate RGBA layer with a transparent background.` 이어 고치기는 바로 앞 결과를 다음 입력으로, 한 번에 한 곳 + `while keeping the [유지할 것] consistent`, 물건 옮기기는 하나씩"],
+  [88, "n", "20초 원테이크 = 10초 두 판, 10초 자리는 하얀 화면(구름 속·짙은 연기·물보라)으로 이음 — 앞판은 하얗게 끝나고 뒷판은 같은 하얀 화면에서 시작. 뒷판엔 앞판 1080p 하얘지기 직전 프레임을 `@Image 3 = a frame from the first half of this same film: match its color grade, film grain, contrast and the look of the [vehicle] exactly`로. 크기는 colossal 같은 낱말 대신 `카메라 40m 앞, 화면 위쪽 절반을 채움`처럼 거리·화면 차지로. 색은 차가운 바탕 + `the only warm color in the frame` 하나(미등·엔진 불꽃)"],
+  [105, "n", "모듈형 템플릿 북(@doctor_aidee_official) — ① 2D 지글거림 방지: 우선순위를 `REFERENCE FIDELITY LOCK`(외형 절대) > `SMOOTH SURFACE LOCK`(평평한 색면·벡터처럼 깨끗한 엣지·2~4단 명암·grain/speckle/halftone 금지) > 나머지 규칙으로 명시하고, 끝에 `BOTTOM LOCK` 문장을 매 프롬프트 반복. ② 실사 클로즈업 마이크로 연기: 생체 순서 `Gaze leads -> Head follows -> Hair trails`, 얼굴 부위가 한 덩어리 3D로 함께 움직임, 깜빡임은 위 눈꺼풀이 대부분 내려옴, 캐치라이트가 눈동자 회전에 따라 살짝 움직이고 깜빡일 때 가려짐, 시간 구간 4개. ③ 필름 스냅 4블록(카메라·조명 / 인물·소품 / 의상·헤어 / 배경+HEX 팔레트 8색). 실사 버추얼 모델: ③으로 스냅 → 참조로 ② 6~9초"],
+  [110, "n", "표정을 FACS(얼굴 움직임 코딩 시스템) AU 코드 + 영어 근육·시선 묘사 짝으로 지시(@over_thegloria, Seedance용 스킬 파일 공유) — '슬픈 표정' 한 단어 대신 AU 번호와 그 근육이 만드는 움직임(눈썹 안쪽 올라감, 입꼬리 내려감 등)을 같이 적어 미세 표정·감정 전환을 끌어냄. Claude·ChatGPT·Gemini용 ZIP을 구글 드라이브로 배포. cinema-director·seedance-2-5에 자리만 있고 비어 있던 FACS-AU-REFERENCE.md를 채울 후보(파일 내용은 아직 받지 않음)"],
+  [118, "n", "MAGI-2 프롬프트 6부분(Higgsfield 공식 가이드, Sand.ai, 2026-11-24 출시) — 피사체(주요 1개 + 고정 디테일 2~3) → 장면(앞뒤에 뭔가 있는 구체 장소) → 액션(클립 길이에 맞는 연속 동작 하나) → 조명(광원·방향·색) → 카메라(프레이밍 하나 + 무브 하나) → 사운드(따옴표 대사, 이름 붙인 소리, 음악 또는 `no music`). 고정 요소 먼저, 움직임 나중. 길이표: 4~10초 = 동작 1·대사 ~10단어 / 10~15초 = 동작 1~2·8~16단어 / 15~30초 = 동작 3~4·15~40단어(긴 트래킹 하나 또는 시간 지정 컷). 사운드 규칙: 효과음은 '원천+접촉면'(책상에 떨어뜨린 열쇠), 앰비언스는 이름(유리창 빗소리), 큰 소리부터 작은 소리 순, 각 소리를 그 소리를 내는 동작에 연결, 보이스오버는 `off-screen, her lips do not move`. 실패 6: 관련 없는 사건 여러 개 / 대사를 설명만 / 무브 결합 / 분위기 단어 조명 / 사운드 줄 없음 / 의상 제각각인 레퍼런스. 스펙: 4~30초, 1080p·25fps 고정(드래프트 없음), 초당 2.5크레딧 → 4~6초로 먼저 시험"],
+  [123, "n", "'톤다운'은 어둡게가 아니라 같은 밝기의 회색을 섞는 것(@withgrdnrush) — 주황에 검정을 섞으면 갈색, 같은 밝기의 회색을 섞으면 밝기는 남고 선명함만 빠짐. 한 색에 흰색·회색·검정을 섞어 항목별로 나누면 한 세트처럼 정리됨. 프롬프트·그레이딩에선 `darker` 대신 `same brightness, lower saturation`(muted, greyed) 식으로 밝기와 채도를 따로 지시. 댓글: AI에 톤다운을 시키면 그레이지 계열이 나오는 이유"]]],
  ["C","카메라·연출 어휘",[
   [15,"n","렌즈는 mm만이 아니라 렌즈+촬영 거리를 같이 지정 (예: `85mm / 6m`) — 배경 압축감은 렌즈 자체보다 카메라가 얼마나 멀리 있는가의 영향이 큼"],
   [16,"n","샷사이즈·앵글을 용도로 고르기: 와이드=장소, 미디엄=움직임, 클로즈업=감정, ECU=디테일, 하이앵글=작고 약함, 로우앵글=강하고 웅장, 틸트=긴장"],
@@ -227,12 +379,25 @@ const D = [
   [63,"n","렌즈 이름 20종으로 룩 바꾸기(Seedance 2.5 예시, @prompt_what): 기본 화각 7종(Fisheye·14·24·50·85·200·600mm) + 특수 광학 13종(Macro, Probe, Anamorphic, Tilt-Shift, ND Long Exposure, Vintage Helios, Soft Focus, Lensbaby, Pinhole, Prism, Star Filter, f/1.2 Wide Open, f/16 Pan Focus). 화각은 `47° (50mm)`처럼 각도와 함께, 특수 광학은 이름 뒤에 화면에 보이는 결과(예: 소용돌이 보케, 빛줄기 별 모양, 가장자리 무지개 굴절)를 한 줄 붙여 씀"],
   [64,"n","조명 이름 34종(@sangeoyu_mp.4) 중 기존 목록에 없던 것: 루프(코 옆 짧은 그림자, 무난한 인물 기본광), 데이 포 나이트(낮을 밤처럼 눌러 찍기), 문라이트(차가운 달빛), 윈도우(창 자연광), 파이어(일렁이는 불빛), 베네치안 블라인드(줄무늬 그림자, 느와르), 볼류메트릭(공기 중 빛줄기), 플랫(그림자 없는 균일광), 네온, 틸 앤 오렌지, 모노크롬 레드, 스크린 글로우(화면 불빛), 패싱 바이(지나가는 불빛)"],
   [65,"n","카메라 무빙 20종(@prompt_what, Seedance 2.5) 중 새 이름: Leading Track(인물 앞에서 뒤로 물러나며 따라감), FPV Dive(1인칭 비행으로 내리꽂기), Drone Pull Back(드론이 뒤·위로 빠지며 공간 공개), Snap Zoom(짧게 끊어 당기는 줌 — Crash Zoom보다 짧고 절도 있음). 나머지(Crane Down·Low Tracking·Handheld·Arc·OTS·Orbit·Push In·Pan·Whip Pan·Reveal·Rack Focus·Crash Zoom·Dolly Zoom·Tilt Up·Pull Out·Top Down)는 기존 어휘와 같음"],
-  [71,"n","빛은 하나, 방향과 높이까지 — 링라이트처럼 정면에서 고르게 비추면 그림자가 사라져 납작해짐. 창빛 하나 + 반대쪽 볼에 자연스러운 그림자. '창빛이 왼쪽에서'만 쓰면 높은 해가 바닥에 떨어질 수 있으니 `low sun almost level, at face height`처럼 높이를 적음. 눈 속 반사를 광원 모양으로(창문 → 작은 사각형, 링라이트 → 동그란 링)"]]],
+  [71,"n","빛은 하나, 방향과 높이까지 — 링라이트처럼 정면에서 고르게 비추면 그림자가 사라져 납작해짐. 창빛 하나 + 반대쪽 볼에 자연스러운 그림자. '창빛이 왼쪽에서'만 쓰면 높은 해가 바닥에 떨어질 수 있으니 `low sun almost level, at face height`처럼 높이를 적음. 눈 속 반사를 광원 모양으로(창문 → 작은 사각형, 링라이트 → 동그란 링)"],
+  [73,"n","구도 16가지(@youngfilm25) 중 기존 목록에 없던 것: 숏사이딩(시선 방향 쪽 공간을 막음 → 불안·답답), 1점 투시(모든 선이 한 소실점으로 → 시선 집중), 분할선(벽·기둥 한 줄이 두 인물을 가름 → 단절), 3레이어 깊이(전경·중경·배경을 각각 채움), 나선(계단·껍질처럼 감기는 선 끝에 인물), 수평 구도(수평선 하나 → 고요·안정). 나머지(패턴 깨기·여백·액자·3분할·중앙 대칭·리딩 라인·대각선·리드룸·삼각·전경 걸치기)는 기존과 중복. 프롬프트엔 구도 이름보다 화면 속 위치로 씀(예: 인물은 화면 오른쪽 1/3, 시선 앞 왼쪽 2/3는 비움)"],
+  [74,"n","렌즈 프롬프트 공식(@prompt_what 원본 20종) — `[렌즈명] lens.` + 카메라 위치·높이·거리 + 프레이밍 + 그 렌즈가 만드는 보이는 결과 1~2개. 안 나올 때: 초광각이 휘면 `every straight line stays perfectly straight` + `no fisheye curve` / 프로브처럼 장비형 렌즈는 'point of view'로 시점만 쓰고 장비가 화면에 안 나온다고 명시 / 장노출에서 인물이 흐리면 'perfectly still and fully sharp' / 얼굴이 샷마다 바뀌면 레퍼런스 순서와 @Image 번호 확인"],
+  [75,"n","사진 한 장 리라이트(@prompt_what 조명 34) — 베이스 사진은 평평한 소프트광으로 따로 만들고(빛이 깨끗이 얹히는 바탕), 이미지 편집에 첨부. 프롬프트 = 고정 앞문단(`Relight this exact photograph.` + 얼굴·옷·소품·배치·프레이밍 유지 목록 + 'Change only the lighting and colour') + 교체 LIGHTING 문단 + 고정 끝문단(빛은 실제 물리를 따름, 추가·삭제 없음). LIGHTING 문단은 어두운 계열이면 'The room is dark'로 시작 → 광원 개수·경도 → 방향·높이 → 얼굴 부위별 밝음/그림자 → 벽에 생기는 것 → 무드. 섞을 땐 방향 문장은 한 번호에서만. 처음엔 밝은 1·어두운 1·색 강한 1개만 시험"],
+  [83, "n", "카메라 무빙 20 원문(프롬왓 Notion, 65번과 같은 목록) 중 쓸 만한 문구 — 틸트업 `stays locked on a tripod at knee height and never rises; it only pivots upward`(크레인과 혼동 방지), 탑다운 `a true 90-degree bird's-eye view ... the lens perpendicular to the ground, with no horizon, sky or walls in frame`. 한 샷에 무빙 하나, 팬은 시작점·끝점 둘 다 적기, 돌리줌은 긴 영상에 섞지 말고 4초 단독 생성. 올라간 다음엔 내려가고 다가간 다음엔 물러나게 이으면 3초 컷도 덜 끊겨 보임"],
+  [89, "n", "탈것을 감아 도는 카메라(@paperlogy_life) — 탈것을 세워 두고 카메라만 돌리면 멈춘 모형처럼 보임: 20초 내내 실제 속도·실제 힘 안에서(전투기 선회 9G 안쪽, 차 옆 1G 안팎), 슬로모·시간 정지 없음. 둥근 기둥처럼 축 대칭이면 도는 게 안 보이니 기울이고, 카메라 높이·거리를 바꾸고, 가까이 물체(파편·물방울·바위)를 둠. 화면 폭 1/4보다 작아지는 장면은 마지막 1초에만. 카메라 키 사이는 캣멀롬 곡선(직선 보간은 키마다 꺾여 컷처럼 보임), 각속도가 한 프레임에 1.5° 넘게 바뀌면 튐, 30장마다 이동 거리가 앞 구간의 70% 아래면 멈칫해 보임"],
+  [97, "n", "카메라 무빙 고르는 기준(@ai.brief_note, 65번과 같은 20종) — 오프닝 CRASH ZOOM·WHIP PAN·FPV DIVE / 감정 PUSH IN·DOLLY ZOOM·RACK FOCUS / 엔딩 PULL OUT·DRONE PULL BACK·TILT UP. 20개 중 OVER THE SHOULDER·TOP DOWN은 앵글, REVEAL은 결과라 무빙과 따로 적음(`over-the-shoulder framing`을 별도 문장으로). zoom만 쓰면 렌즈 줌으로 읽히니 다가갈 땐 `dolly in`/`push in`. 세기는 `slowly`, `fast`, `no easing`으로. 샷마다 무빙 하나"],
+  [106, "n", "AI 영상 연출 원칙 02편 프레임(@darkcommis, 원 예시 @sirlifehacker) — 프레임 안 일을 밖으로/밖의 일을 안으로 끌어와 샷을 이음. 초점으로 시선 넘기기(AI 기본은 앞뒤 모두 선명 → `농담하는 남자에게 맞춘 초점을 웃음을 참는 뒤편 여자에게 옮긴다`), 인물을 작게(`익스트림 와이드, 빈 연회장에서 인물이 화면의 약 5%`), 중요한 것 하나만 움직이기(AI 기본은 머리카락·커튼·카메라가 한꺼번에 움직임 → `프레임 안 모든 것이 정지, 봉투로 뻗는 손만`), 컷 너머 시선 잇기(이전 컷에서 눈이 머문 자리에 다음 컷 대상의 눈을 둠)"],
+  [111, "n", "'고급스럽게' 대신 광고 조명 이름(@marketer_mago) — Caustic lighting(유리·물을 통과한 빛이 바닥·벽에 만드는 일렁이는 반짝이 무늬, 향수·화장품), Chiaroscuro(강한 명암 대비, 인물·고급 제품), Gobo lighting(빛을 가려 창틀·잎 같은 그림자 패턴, 카페·인테리어). 키아로스쿠로·고보는 기존 조명 목록과 중복, 커스틱만 신규"],
+  [120, "n", "원테이크 안에서 바뀌는 것 처리(Higgsfield MAGI-2 가이드) — 계절·시간 변화는 창을 지나가는 나무 줄기·다리 기둥·건물 모서리가 화면을 닦는 순간에 숨김. 사라지는 인물은 실제 출구로(문을 열고 들어감, 화면 왼쪽 끝 밖으로 걸어 나감) — `nobody fades out or disappears`. 정지 이미지에 생동감을 줄 땐 `WHAT MOVES:`(그네 위상·꽃잎·머리카락 한 가닥) / `WHAT STAYS STILL:`(절벽·계단·연못·얼굴·의상) 목록을 따로. 음악 비트에 맞출 땐 BPM과 박 시각을 숫자로(96 BPM = 0.625초마다, 드롭 5.0초)"],
+  [124, "n", "카메라 기종을 프롬프트에 넣으면 룩이 바뀜(@cutoven.ai, 드롭샷 협찬 릴스) — 같은 눈 오는 골목 인물로 비교: 기종 없음 → 밋밋 / 아이폰 → 셀카 손떨림·녹화 UI 느낌 / 인터뷰·다큐 → 짐벌 핸드헬드 느낌 / 영화 → 1억원대 시네마 카메라. 영상 종류별 카메라 30종 목록은 댓글→DM 제공이라 기종명은 미확보. HWANDO의 `ARRI Alexa 65` 줄, MAGI-2 예시의 `professional digital cinema camera`와 같은 방향"]]],
  ["D","텍스트·글자",[
   [20,"o","한글 간판류는 전경 큰 글자만 보고 판단하지 말고 중경 작은 글자까지 200~300% 확대 검수. 모든 엔진이 100% 깨끗하지 않으므로 글자 영역 별도 리터치 또는 글자가 안 보이는 구도 선택"],
   [21,"o","따옴표 안 글자는 오타까지 그대로 반영되므로 미리 철자 확인, 프롬프트 끝에 \"내가 적은 글자 외에는 넣지 마\" 한 줄 추가"],
   [38,"n","후반 작업에서 글자를 합성할 때는 상업용 무료 한글 폰트 사용 — 눈누에서 폰트명으로 검색해 받고, 폰트마다 사용 범위가 다르므로 쓰기 전에 라이선스 확인. 게시물이 추천한 5개: 그리운 프롬솔, 스텔라체, 히피체, 카페24 프로슬림, 그리운 야옹이엄마 손글씨"],
-  [60,"n","제목용 무료 디스플레이 서체 6종(인쇄·웹·영상 상업용 무료, 로고 사용 조건은 폰트마다 다름): 파셜산스, 이누아리두리네, 서울로, SB어그로체, 이사만루체, GS혜자로운체 — 폰트픽에서 이름으로 검색 (@wisefont_fontpick)"]]],
+  [60,"n","제목용 무료 디스플레이 서체 6종(인쇄·웹·영상 상업용 무료, 로고 사용 조건은 폰트마다 다름): 파셜산스, 이누아리두리네, 서울로, SB어그로체, 이사만루체, GS혜자로운체 — 폰트픽에서 이름으로 검색 (@wisefont_fontpick)"],
+  [90, "n", "AI 제품컷의 깨진 라벨 글자는 다시 생성하지 말고 그 자리만 교체(@kkka.kkka8, 13장 처리) — ① 깨진 글자만 지우기(손가락·목도리처럼 가린 부분과 외곽선은 그대로) ② 실제 라벨 디자인 파일 얹기 ③ 메시 엔벨로프(8×12, 병 윗선·아랫선 기준)로 곡률에 맞게 휘기. 작성자는 Claude Code가 VectorCraft(무료라고 함)를 조작하게 했지만 이 도구는 검색으로 확인되지 않음 — 같은 절차는 포토샵 워프나 Python으로도 가능. 광고주에게 실제 라벨 원본을 받아야 함"],
+  [98, "n", "코드로 만드는 모션그래픽 효과 이름 9개(@darkcommis, 원작 Midori Tatsuta) — 글자 등장: 타자기(한 자씩)·바운스(아래서 올라와 살짝 넘쳤다 제자리, 다음 글자 0.14초 뒤)·외곽선 그리기(윤곽 후 채우기) / 장면 전환: 와이프(대각선으로 쓸기)·아이리스(커지는 원)·슬라이스(띠로 나눠 시차) / 마무리: 글리치(일부가 잠깐 어긋남)·에코(잔상)·라이트 스윕(표면 위로 빛이 지나감). 자막·타이틀을 후반에 코딩 에이전트로 넣을 때 이 이름으로 지시"],
+  [99, "n", "그래픽 룩 이름 7개(@sangeoyu_mp.4) — 데이터모쉬(픽셀이 녹아 번지는 글리치)·블롭트래킹(움직이는 대상에 흰 박스·숫자 HUD)·플래시라이트(정면 플래시로 피사체만 하얗게 뜨는 밤 사진)·영수증티켓(흑백 감열지+바코드 레이아웃)·CRT(주사선·번짐)·원비트디더(흑백 점으로 명암)·핑크포스퍼(화면 전체 마젠타 단색). 실사 영상에선 전환·인서트·타이틀 연출 이름으로 쓸 만함, 플래시라이트는 사진 룩 프롬프트로 바로 사용 가능"]]],
  ["E","생성·검수 운영 (비용 절약)",[
   [22,"n","본 생성 전에 저해상도 소량 테스트로 함정(배경 유지, 컷 분할, 워터마크 등) 파악 후 본 생성"],
   [23,"n","동시 제출로 속도를 내되, 로컬 무거운 후처리는 동시 작업 수를 제한"],
@@ -244,14 +409,30 @@ const D = [
   [40,"n","영상 제작을 기획 → 3D 모델링 → 이미지 → 애니메이션 → 음악·효과음 → 편집 → MP4 출력으로 나누고 에이전트가 각 도구를 직접 조작하게 하는 구성. 도구를 설치만 해서는 완성되지 않고 연결·자동화 설정이 필요하며, 모델 실행·GPU·렌더링 비용이 따로 듦"],
   [41,"n","워크플로를 노드 그래프 뷰어(HTML 한 장)로 시각화할 때는 레퍼런스 영상을 넣고 \"더 세련되게\"를 열 번 정도 반복해 요청하면 결과가 다듬어진다는 후기. 작성자도 토큰이 부족해 해당 프롬프트를 직접 테스트하지 못했음"],
   [45,"n","정지 이미지에 카메라 무빙(달리줌·크래시줌·아크·크레인·랙포커스·불릿타임 등 28종)을 입히는 무료 오픈소스 Chucksi(MIT) — 영상 모델에 넣기 전 구도·무빙을 가늠하는 용도. 브라우저에서 계정 없이 쓰고, 호스팅 추론은 일일 한도가 있으며 GPU를 직접 돌리면 비용이 들 수 있음. 이미지 쪽은 카메라 바디·렌즈·초점거리·조리개·필름 스톡을 프롬프트로 조립 (GitHub README 기준, 직접 사용은 안 해 봄)"],
+  [116,"n","프리비즈 영상 참조로 4D 가우시안 스플랫(@kakudrop, Seedance 2.5) — 실제 사람 연기를 스플랫으로 떠서 체커보드 바닥 위에 두고, 그 영상을 참조로 넣어 실사 장면을 생성. 결과에서 카메라 이동·인물 동선·화면 앞을 가리는 손(전경)까지 따라오고, 생김새는 문안 쪽(안개 낀 들꽃밭, 흰 셔츠·넥타이, 부드러운 필름 톤)으로 바뀜. 스플랫은 '사생활 보호로 일부러 흩뜨렸다'고 적힘 — 흩어진 점 덩어리여도 움직임은 전달됨(94번 '망가뜨린 참조'와 같은 방향). 회색 찰흙(86번)은 손으로 키를 잡는 반면 스플랫은 실제 몸의 미세한 움직임이 그대로 들어감. 파이프라인 비공개"],
+  [117,"n","종이 팝업 디오라마 룩(xikhar/papercraft 스킬, @experiment_base 소개 오디세이 영상) — 순서: 장면별 참고·컨셉 이미지를 먼저 뽑음(fal·Midjourney) → Opus 5.5 + three.js + papercraft 스킬로 애니메이션. 룩 규칙(README): 무광 인쇄 판지 조각이 바닥에서 경첩으로 접혀 일어섬, 얇은 어두운 칼선 + 빛 받는 쪽에 옅은 하이라이트, 세상 색이 묻은 부드러운 겹그림자, 굵직한 조각이 빽빽한 세계, 위에서 내려다보는 틸트시프트 매크로 렌즈, 느긋한 경첩 움직임 + 부드러운 종이 소리. 구조 6종: 끼워 세운 십자, 겹친 평판, 접은 상자·각기둥, 돔, 인쇄된 물, 걷는 면(다리·계단). 검수 루프: capture.py(헤드리스 프레임·느린 조각·캐릭터 판끼리 파고드는지), measure.py(룩 수치), ab_sheet.py(블라인드 A/B). 출력 16:9·9:16·4:5·4K. 이미지 모델용 한 줄: `papercraft pop-up diorama, not realistic 3D`. 실사 목표와는 다름 — 스타일 인서트·타이틀용"],
   [46,"n","생성 영상의 후반 업스케일 후보로 RelayVSR(영상 초해상도, 논문·코드 공개) — 큰 생성 모델이 키프레임 일부만 만들고 가벼운 네트워크가 나머지 프레임을 복원. 논문 수치는 A100 80GB 한 장에서 1080p 29.29 FPS, 최대 메모리 13.82GB이며 일반 PC에서의 속도와 화질은 미검증"],
   [53,"n","생성 클립을 이을 때의 편집 기준 — 오디오 기준(J컷·L컷, 룸톤 유지, 문장 끝에서 컷, 파형으로 컷 지점 찾기, 오디오 크로스페이드)과 연속성 규칙(180도·30도 규칙, 아이라인 매치, 컬러 매치, 화면 방향 유지, 한 컷에 한 가지 정보). AI 영상 컷 편집 기법 100선(카드 20장, 기법명 100개 확인)을 기준으로 했고 설명문은 일부만 판독"],
   [54,"n","레퍼런스 분석은 글 텍스트가 아니라 결과물을 직접 보고 판단 — 영상은 균등 간격 프레임(예: 12장)을 모아보기 한 장으로 확인하고, 이미지 카드는 원본 해상도로 읽음. 댓글의 AI 역추출 프롬프트는 결과와 대조하고, 프레임 사이에서 벌어진 일(속도 변화 등)은 검증 못 함으로 표기"],
   [55,"n","모션 레퍼런스를 3D로 옮기는 파이프라인 후보 — 레퍼런스 영상 → 3D 모션 추출 → 캐릭터 리타깃 → Blender 360° 렌더 → AI 인물 교체(FACTORYZ Mocap Studio). 영상에서 확인된 것은 원본 댄스 옆에 3D 바디 메시가 따라 움직이는 추출 미리보기까지이고 리타깃·렌더 결과는 없음. 작성자 설명으로 설치 용량 약 80GB, 비공개"],
-  [61,"n","영상 AI 없이 Claude 코드만으로 10초 장면 만들기 — HTML 한 파일에 Canvas 2D·WebGL·three.js로 그리고 프레임을 찍어 영상화. 루프: 렌더 → 아무 시각이나 5장면을 100%로 확인 → 기준표 5항목(밀도·빛·사람 비례·움직임의 무게·색)에 걸리는 곳을 적고 수정 → 다시 렌더, 다섯 장면이 모두 통과할 때까지(20~34회). 지시문 핵심: 외부 이미지·생성 모델 금지, '코드 데모처럼 보이면 실패', 한 번 렌더하고 끝내지 말 것 (@yunseul_ai). 같은 계열로 three.js r187+WebGPU+TSL로 15만 조각을 브라우저에서 실시간 계산한 데모(@tk_mafiaboy 소개)와 쉐이더 장면(@sooryeon_art)이 있음. 에셋은 이미지 모델로 만들고 구도·카메라·흐름 설계는 LLM에 맡기라는 의견도 있음(@rlaope)"],
+  [61,"n","영상 AI 없이 Claude 코드만으로 10초 장면 만들기 — HTML 한 파일에 Canvas 2D·WebGL·three.js로 그리고 프레임을 찍어 영상화. 루프: 렌더 → 아무 시각이나 5장면을 100%로 확인 → 기준표 5항목(밀도·빛·사람 비례·움직임의 무게·색)에 걸리는 곳을 적고 수정 → 다시 렌더, 다섯 장면이 모두 통과할 때까지(20~34회). 지시문 핵심: 외부 이미지·생성 모델 금지, '코드 데모처럼 보이면 실패', 한 번 렌더하고 끝내지 말 것 (@yunseul_ai). 같은 계열로 three.js r187+WebGPU+TSL로 15만 조각을 브라우저에서 실시간 계산한 데모(@tk_mafiaboy 소개)와 쉐이더 장면(@sooryeon_art)이 있음. 에셋은 이미지 모델로 만들고 구도·카메라·흐름 설계는 LLM에 맡기라는 의견도 있음(@rlaope). 사례 추가(@inner.builder, Gemini Neon): 캐릭터 불꽃축제 사진 한 장 + '영상 AI 쓰지 말고 블렌더와 코딩으로만' → 9:16 16초. 불꽃 입자가 캐릭터 실루엣을 이루고 강물에 반사·도시 스카이라인 실루엣, 제목·크레딧 글자까지 코드로 얹음"],
   [62,"n","AI로 영상을 편집할 때 매번 ffmpeg 코드를 새로 짜게 하면 토큰이 많이 듦 → ffmpeg 사용법을 미리 담은 스킬(kajisho5/ffmpeg-skill: 42개 FFmpeg 도구 + MCP 서버, 컷·자막·리프레임·라우드니스·플랫폼별 내보내기, 로컬 실행)을 설치해 두는 방식 (@dogfooter). 저장소는 열어 보지 않음"],
   [66,"n","누끼(배경 제거) 후보 RMBG 3.0(BRIA, 오픈 가중치) — 머리카락·털·유리·바퀴살·모션 블러 경계 개선, FIBO 2 기반 4단계, ComfyUI 공식 노드. ⚠️ 공개 가중치는 비상업용, 광고 납품 등 상업 이용은 별도 라이선스 필요"],
-  [72,"n","영상에서 리얼함을 지키는 설정 — ① `real-time natural speed, no slow motion` ② `on-set sync recording, only voices, breath, room tone`(BGM 없이 숨소리) ③ 고정 카메라(확대는 편집에서) ④ 얼굴이 제일 중요한 컷만 4K, 나머지 1080p ⑤ 공간·조명·인물·소리 문장 블록을 매 컷 토씨 하나 안 바꾸고 복붙 + `skin texture stays this detailed for the whole shot`. 같은 얼굴은 새로 뽑지 말고 편집(고칠 사진 한 장 + 얼굴은 그대로, 배경·빛만 변경)"]]]
+  [72,"n","영상에서 리얼함을 지키는 설정 — ① `real-time natural speed, no slow motion` ② `on-set sync recording, only voices, breath, room tone`(BGM 없이 숨소리) ③ 고정 카메라(확대는 편집에서) ④ 얼굴이 제일 중요한 컷만 4K, 나머지 1080p ⑤ 공간·조명·인물·소리 문장 블록을 매 컷 토씨 하나 안 바꾸고 복붙 + `skin texture stays this detailed for the whole shot`. 같은 얼굴은 새로 뽑지 말고 편집(고칠 사진 한 장 + 얼굴은 그대로, 배경·빛만 변경)"],
+  [84, "n", "넓게 뽑고 깊게 다듬기(PJ Ace, 45일·102,725달러) — ① Claude가 대본에서 인물·소품·탈것 목록 ② 항목마다 변형을 넓게(GPT Image 2.5) ③ 고른 것만 Seedream 5.5로 고해상도 ④ 장소는 인물과 따로 21:9 ⑤ 30초씩 끊어 프롬프트 하나. 원하는 위치의 가까운 컷은 '여러 각도로 1차 생성 → 마음에 드는 각도 캡처 → 같은 위치로 2차 생성'. 30초 시퀀스당 3~7회 실행이 정상 범위, 비용의 80%는 인건비, 3D·Blender 미사용"],
+  [85, "n", "소품이 바뀌는 광고는 5초 칸 여러 개로(@prompt_what 립스틱) — 15초를 한 칸에 몰면 큰 립스틱·작은 립스틱이 같이 나오거나 커튼이 남음. 미리보기는 Draft 480p(드리미나 실측 5초 65크레딧, 1080p는 455크레딧)로 움직임만 확인 후 고화질. 어긋난 칸 하나만 다시. 30초 한 번 생성 땐 편집에서 뺄 여유 구간을 하나 넣어 둠(손동작이 섬세한 장면). 드리미나 캔버스 Timeline 칸에서 Premiere·Final Cut·Resolve·XML로 내보내기"],
+  [91, "n", "두 판 이음 검수 숫자(@paperlogy_life) — 앞뒤 프레임 화소 차이가 영상 전체 중앙값의 10배를 넘는 곳은 컷처럼 튐(하얗게 덮이는 구간 제외). 하얀 화면은 안개처럼 고르게 걷혀야 하고, 가장자리 또렷한 동그란 구멍이 가운데서 열리면 터널 출구처럼 보임(숫자가 통과해도 다시). 이음은 하얀 화면에서 0.15초 페이드, 뒷판 첫머리에 회색 모서리가 비치면 다시 굽지 말고 흐림+하얀 페이드로 덮음. 마지막에 deband와 잔 노이즈. 이은 자리 9~11초는 0.1초 간격 원본 크기로 직접 봄"],
+  [92, "n", "음악을 화면 사건에 맞춰 자르기(@paperlogy_life) — 생성 곡을 0.05초마다 RMS(dB)로 재서 첫 큰 타격(HIT)·거의 무음 마디(HUSH, −30dB 아래)·드롭(DROP)을 찾고, 세 토막으로 잘라 스침·하얘지기 시작·하얀 화면을 뚫고 나옴에 붙임(생성 곡은 문안대로 드롭이 오지 않음). 영상 생성 프롬프트엔 `No music, no voices`. 마무리 −14 LUFS, 트루피크 −1 dBFS 아래. 아트리스트 실측(2026-11): 10초 480p 초안 약 2,000크레딧, 10초 1080p 약 10,000, 20초 한 편 약 24,000~26,000"],
+  [93, "n", "프리비즈 사이트 같은 웹 도구를 고칠 때 구글 공식 chrome-devtools-mcp — AI가 크롬을 열어 콘솔 에러·네트워크 요청·로딩 속도(LCP)를 직접 확인. Claude Code는 `/plugin marketplace add ChromeDevTools/chrome-devtools-mcp`, 그 밖은 MCP 설정에 `npx -y chrome-devtools-mcp@latest`. 지금 쓰는 Claude in Chrome도 콘솔·네트워크를 읽으므로 기능이 많이 겹침"],
+  [100, "n", "Claude로 코드 영상 만들 때 도구 고르기(@qjc.ai, 같은 장면을 4가지로 비교) — Python: 손그림·자유 스타일, 수학·데이터 시각화 / Motion Canvas: 깔끔하고 매끄러운 지식·튜토리얼(비슷한 Remotion은 React 기반 템플릿 대량 생산) / Three.js: 웹 실시간 3D·인터랙티브 / Blender: 영화급 빛·그림자·카메라·제품 시연, 렌더가 가장 오래 걸림"],
+  [107, "n", "AI 질감 대신 실제 촬영 질감을 살짝(@tlvcdesigns, 브랜드 디자이너) — AI로 만든 종이·인쇄 질감은 저화소에 인위적. 햇빛 좋은 날 DSLR로 찍은 종이 질감(작성자 공유 10장, 144dpi·가로 2000px+)을 화면 일부에 옅게 얹으면 밀도가 오르고 AI 슬롭 느낌이 줄어듦. 과하면 무겁고 올드해짐. 포스터·키컷·타이틀 카드 후반 레이어용"],
+  [112, "n", "Suno 곡이 다 비슷하면 편곡 정보를 넣음(@mtownsound) — ① 장르 이름만 쓰지 말고 BPM·박자를 숫자로 ② 악기 이름 대신 역할(피아노 → '8분 아르페지오 리드', 베이스 '루트만', 벌스 드럼 '브러시 2·4') ③ 섹션마다 밀도(벌스 8마디 얇게 → 코러스 16마디 풀밴드), 빼야 할 소리는 Exclude 칸(EDM 신스 리드, 과한 리버브). 같은 화면의 다른 글(@sunopromptlab): 코드 진행을 실제 코드명으로(F#m–D–A–E), 가사 칸 [Verse] [Chorus] 대괄호 안에 구간별 지시, 보컬도 구간마다(벌스 가성·후렴 벨팅). 92번(생성 곡을 RMS로 잘라 붙이기)과 같이 쓰면 광고 BGM 길이 맞추기 쉬움"],
+  [113, "n", "영상 → 효과음 자동 생성 CapCut Seed Audio 1.5(@cutoven.ai, CapCut 광고 릴스) — CapCut 웹 Video Studio에 영상을 올리고 `Generate film sound that matches the scene` 식으로 지시하면 장면에 맞는 소리를 만듦. 후시 녹음처럼 깔아 AI 영상 특유의 지직거림을 덮는 용도라고 소개. 광고 게시물이라 비교·검증 없음"],
+  [114, "n", "이미지 한 장을 편집 가능한 레이어로 분리하는 오픈소스 Ming-Image-0.2-Design-Layer(Ant Group inclusionAI, MIT, @choi.openai 소개) — 머리카락·얼굴·의상 등을 개별 투명 PNG로 분리하거나 원하는 영역만 추출. 데모는 캐릭터 일러스트 한 장 → 35레이어. 2D 리깅·부분 수정·합성 소스용. 겹쳐 가려진 부분을 새로 그려 주는지는 미확인(댓글 질문)"],
+  [115, "n", "이번 주 추천 에이전트 스킬 5개(@repo.judge.kr, 11/29~12/5, 설치 위험 확인했다고 함) — Forma(AI 에이전트용 가벼운 3D 모델링, wrong-nebula/forma), unprompted(웹 디자인 안티 슬롭, mocasus/unprompted), lumina-sfx(오프라인 효과음 스튜디오, LuminaBench/lumina-sfx), oil-slide(발표 자료 생성, oil-oil/oil-slide), blueprint(스케치·평면도 → 3D 집, Nyxera0x/blueprint). 프리비즈엔 Forma·blueprint, 사운드엔 lumina-sfx가 후보. 저장소는 열어 보지 않음"],
+  [125, "n", "생성 영상 프레임 보간을 로컬 무료로(@timeless.studio.kr, 원 노하우 @bitgurny) — Claude Code에 RIFE를 받게 함 → ① 완전히 멈춘 프레임은 앞뒤 사이 중간 장면으로 채움 ② 4장 주기 움직임을 재서 고른 간격으로 다시 그림 ③ 24fps → 60fps 한 번에. 장면 전환 컷 사이는 보간하면 두 장면이 섞이므로 건너뜀. RTX 4070 기준 15초 영상 약 7분. 사례는 Happy Wan 결과의 끊기는 프레임 복구(원본 vs 60fps 비교 영상). T6의 minterpolate 보정과 같은 문제, 도구만 다름"],
+  [126, "n", "배경 제거 오픈소스 BEN3(Prama Research, @choi.openai 소개) — 이미지·영상 모두, 분할 마스크 후보 3개로 경계 처리(머리카락·복잡한 윤곽), 4GB VRAM 로컬, Windows·Mac·Linux Web UI + ComfyUI 노드. 데모: 땅콩 누끼. 댓글 평: BiRefNet보다 낫다. RMBG 3.0(비상업 가중치)의 대안 후보 — 상업 이용 가능 여부는 Hugging Face 페이지에서 확인 필요"],
+  [128, "n", "Claude Code 사용량 절약 /advisor(@ai.trend.kr, 게시물 주장·미확인) — Sonnet이 코드를 쓰고 실행, 방향 결정·같은 오류 반복·끝내기 전에만 Opus에게 물음. 입력창 `/advisor` → Opus 선택. 더 가벼운 일은 Haiku 본 모델 + Opus 조언. 에디터 체험: 테스트 고치기는 Sonnet 혼자, 설계 필요한 기능만 Opus 호출. ⚠️ 댓글 반론: Opus 5.5 이후엔 Sonnet의 가성비 이점이 없어졌다는 의견. 명령이 실제로 있는지·효과는 직접 확인 필요"]]]
 ];
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const fmt = s => esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");
