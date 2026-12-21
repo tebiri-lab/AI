@@ -239,8 +239,24 @@ code { background:var(--code-bg); border:1px solid var(--line); border-radius:4p
   </aside>
 
   <aside class="note">
+    <h2>17차 링크: Seedance 2.6 (2026-12-21) — 미검증, 작업은 2.5 Draft 유지</h2>
+    <ul>
+      <li>⚠️ 2.6 전용 공식 프롬프트 가이드는 아직 없음. ByteDance(BytePlus) 프롬프트 가이드는 2.5용뿐이고, 2.6 튜토리얼은 API 사용법 문서</li>
+      <li>⚠️ BytePlus 튜토리얼 기준 Draft 모드는 2.5만 지원, 2.6은 미지원. 레퍼런스 한도(이미지 30·영상 10·오디오 10)와 길이 4~30초는 같음</li>
+      <li>⚠️ @xazinga "2.6 공식 가이드" 카드 7장 중 6장은 출처가 BytePlus 2.5 가이드. 2.6 내용은 Runway 파트너 문서 1장뿐</li>
+      <li>파트너 문서(Runway·Runware) 팁 — 엔진 무관하게 쓸 만한 것: 비트 하나에 5~8초·핵심 동작 1개(30초 = 4~5비트), 비트마다 렌즈·프레이밍·무브 지정 / 격투는 누가 때리고 어디 맞고 상대가 어떻게 반응하는지 + 먼지·옷·휘청임으로 무게감 / 트래킹 샷은 피사체가 언제 화면을 벗어나는지(카메라가 언제 뒤처지는지) 시간으로 명시, 도약·착지 둘 다 담을 길이 확보 / 슬로모션 충격은 여파에 별도 시간 구간 / 지켜야 할 기준물(수면선 등)은 이름을 적어 프레임 안에 고정 / 광고 엔딩은 역산(6초 광고에 문구 2초면 제품은 4초에 정지), 제품을 화면 한쪽에 세워 반대쪽을 문구 자리로 비우고, 정지 구간 전체에서 손잡이·그림자가 그 자리를 침범하지 않는지 확인 / 좋은 클립의 한 군데 오류는 재생성 대신 편집으로</li>
+      <li>⚠️ Runway는 2.6이 2.5보다 여러 단계 지시를 더 잘 따른다고 주장(파트너 주장, 비교 영상 없음). Runware 예시 중 끝 레이아웃 고정용 시작·끝 프레임은 사용자 방식(@Image 레퍼런스만)과 달라 제외</li>
+      <li>중복으로 항목화 안 함: 카메라 용어, 키프레임 순서 문장, 스토리보드 15컷 이하, 화이트모델 매핑, 고빈도 동작 금지, no music, 편집은 바꿀 부분만·확장은 마지막 프레임에서(seedance-2-5 스킬에 이미 있음)</li>
+    </ul>
+  </aside>
+
+  <aside class="note">
     <h2>직접 볼 링크 (주소 확인 완료)</h2>
     <ul>
+      <li><a href="https://docs.byteplus.com/en/docs/modelark/seedance-2-6">BytePlus Dreamina-Seedance-2.6 and 2.5 series tutorial</a> — 공식 API 사용법 문서(2.6 전용 프롬프트 가이드 아님), 2.6과 2.5 기능 비교표</li>
+      <li><a href="https://runway.com/articles/how-to-use-seedance-2-6">Runway: How to Use Seedance 2.6</a> — 파트너 문서(12/17). 설정·비트 구성·흔한 문제와 해결</li>
+      <li><a href="https://runware.ai/docs/models/bytedance-seedance-2-6/guides/prompting">Runware: Seedance 2.6 빠른 동작 프롬프팅</a> — 파트너 문서. 트래킹 타이밍·충격 슬로모션·광고 엔딩 예시</li>
+      <li><a href="https://www.threads.com/@xazinga/post/DhJ3sooEceJ">@xazinga Seedance 2.6 가이드 Part 3/4</a> — 카드 7장 판독 완료, 대부분 2.5 공식 가이드 정리</li>
       <li><a href="https://www.threads.com/@hellosansu/post/Df0Ny1cEslz">AI 영상 조명 연출 22가지 (01~11 공개)</a> — 카드 3장 판독 완료(58번), 원작 @yungfilm25</li>
       <li><a href="https://www.threads.com/@yeon_ziip/post/Df1qryEEmwB">360° 턴어라운드 영상 레퍼런스 비교</a> — 턴어라운드 전체 프롬프트는 작성자 댓글에 있음(56번)</li>
       <li><a href="https://github.com/kajisho5/ffmpeg-skill">ffmpeg-skill (kajisho5)</a> — 코딩 에이전트용 로컬 영상 편집 도구 42개 + MCP 서버(62번, 저장소는 열어 보지 않음)</li>
