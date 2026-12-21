@@ -9,6 +9,8 @@ function build(name, nodes, links) {
 
 const LOOK = 'Photorealistic live-action film still, shot on a full-frame cinema camera, 35mm lens, natural skin texture, soft motivated light, subtle film grain. No illustration, no CGI look.';
 
+const TONE = 'Regrade @Image 1 to match @Image 2, so every frame of the set looks shot on the same camera, lens and film stock. Keep @Image 1\'s exact composition, framing, camera angle, subject identity, pose, expression, props and background layout; do not add, remove or move anything. Take only the look from @Image 2: color grade, white balance, contrast, black levels, film grain, softness and surface texture. Never copy its people, objects or composition. If @Image 1 has black letterbox or pillarbox bars, remove them and extend the scene naturally to every edge of the frame. Realistic skin with visible pores, never waxy or airbrushed. No watermark, no added text, no border.';
+
 export const TEMPLATES = [
   {
     id: 'i2v', title: '시작 이미지 → 영상', hint: '가장 기본: 스틸을 만들고 그 스틸로 영상 생성',
@@ -50,6 +52,23 @@ export const TEMPLATES = [
       ['v2', 'video', 1560, 0, { label: '샷 2', model: 'seedance_2_5', duration: '5', params: { mode: 'omni_reference' } }],
       ['board', 'board', 1980, 0, { title: '이어지는 시퀀스' }],
     ], ['p0.out>img.prompt', 'img.out>v1.start', 'p1.out>v1.prompt', 'v1.out>f1.video', 'f1.out>v2.start', 'p2.out>v2.prompt', 'v1.out>board.shots', 'v2.out>board.shots']),
+  },
+  {
+    id: 'tone', title: '톤 일괄 통일', hint: '따로 뽑은 스틸·콘티 여러 장을 스타일 한 장의 톤·질감으로 맞추기',
+    doc: () => {
+      const N = 4, nodes = [], links = [];
+      nodes.push(['style', 'media', 0, -560, { label: '스타일 레퍼런스', kind: 'image' }]);
+      nodes.push(['how', 'text', 420, -560, { label: '통일 지시 (모든 장 공통)', ask: '원본(@Image 1)의 구도·인물·소품은 그대로, 스타일(@Image 2)의 색·대비·질감만. 검은 띠는 없애고 화면 채우기', text: TONE }]);
+      for (let i = 1; i <= N; i++) {
+        const y = (i - 1) * 520, n = String(i).padStart(2, '0');
+        nodes.push([`src${i}`, 'media', 0, y, { label: `원본 ${n}`, kind: 'image' }]);
+        nodes.push([`out${i}`, 'image', 420, y, { label: `톤 통일 ${n}`, model: 'seedream_5_5', aspect: '16:9', count: 1, params: { resolution: '2k' }, order: { refs: [`src${i}`, 'style'] } }]);
+        links.push(`src${i}.out>out${i}.refs`, `style.out>out${i}.refs`, `how.out>out${i}.prompt`, `out${i}.out>board.shots`);
+      }
+      nodes.push(['board', 'board', 860, 0, { title: '톤 통일 결과' }]);
+      nodes.push(['note', 'note', 860, -560, { text: '원본 노드를 복제(원본+톤 통일 한 쌍)해서 장수를 늘리세요.\n원본이 @Image 1, 스타일이 @Image 2 순서여야 합니다.\n결과를 보드에서 나란히 보고, 어긋난 장만 다시 실행하세요.' }]);
+      return build('톤 일괄 통일', nodes, links);
+    },
   },
   {
     id: 'compare', title: '모델 비교', hint: '같은 시작 이미지·프롬프트를 여러 영상 모델에',
