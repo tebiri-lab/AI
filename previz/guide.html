@@ -82,7 +82,7 @@ code { background:var(--code-bg); border:1px solid var(--line); border-radius:4p
 
 <main id="root">
   <h1>범용 프롬프트 설정 가이드</h1>
-  <p class="lead">특정 프로젝트와 무관하게 쓸 수 있는 원칙 154개. 링크 분석(1차 21개, 2차 17개, 3차 10개, 4차 5개, 5차 9개, 6차 7개, 7차 10개, 8차 10개, 9차 8개, 10차 7개, 11차 7개, 12차 8개, 13차 2개, 14차 12개, 15차 1개, 16차 11개, 18차 1개, 19차 2개, 20차 1개, 21차 2개, 23차 6개, 자체 테스트 1개)에서 온 것은 <span class="tag new">신규</span>, 기존 학습에서 온 것은 <span class="tag old">기존</span>으로 표시했습니다.</p>
+  <p class="lead">특정 프로젝트와 무관하게 쓸 수 있는 원칙 156개. 링크 분석(1차 21개, 2차 17개, 3차 10개, 4차 5개, 5차 9개, 6차 7개, 7차 10개, 8차 10개, 9차 8개, 10차 7개, 11차 7개, 12차 8개, 13차 2개, 14차 12개, 15차 1개, 16차 11개, 18차 1개, 19차 2개, 20차 1개, 21차 2개, 23차 6개, 24차 2개, 자체 테스트 1개)에서 온 것은 <span class="tag new">신규</span>, 기존 학습에서 온 것은 <span class="tag old">기존</span>으로 표시했습니다.</p>
   <div class="tools">
     <button id="fNew" aria-pressed="false">신규만 보기</button>
     <button id="cpAll">전체 복사</button>
@@ -320,8 +320,21 @@ code { background:var(--code-bg); border:1px solid var(--line); border-radius:4p
   </aside>
 
   <aside class="note">
+    <h2>24차 링크: 카메라 세팅 15가지 크리스마스 에디션 (2026-12-26)</h2>
+    <ul>
+      <li>155~156번 신규. @crome.ai 글(러다이트 협찬), 작성자 답글, 예시 카드 5장(15칸) 판독, 영상은 재생하며 띄엄띄엄 확인. 생성 프롬프트와 사용 모델은 공개되지 않음</li>
+      <li>⚠️ 반례: 글은 '영문 키워드를 그대로 넣어 보라'고 함 ↔ 63·74·143번(이름 뒤에 보이는 결과를 씀). 이름만으로 나온 결과인지 확인할 수 없고, 작성자도 모델에 따라 어려울 수 있다고 적음 → 기존 규칙 유지</li>
+      <li>⚠️ 11번 예시의 큰 달은 85mm 렌즈의 결과로 보기 어려움: 85mm 화면에서 달은 가로 폭의 약 2%인데 예시는 약 1/3 → 배경을 크게 하려면 렌즈 이름이 아니라 크기를 적음(`the moon spans about one third of the frame width`)</li>
+      <li>⚠️ 8번 예시는 배경 불빛만 띠로 흐르고 얼굴은 선명함 → 74번의 'perfectly still and fully sharp'를 함께 씀</li>
+      <li>⚠️ 입자가 굵은 룩(35mm·슈퍼 8·캠코더)은 13번 주의(영상 깜빡임)를 그대로 적용. 레퍼런스 이미지에는 빼고 편집에서 얹는 쪽이 안전함</li>
+      <li>중복으로 항목화 안 함: 아나모픽 보케(63·143번), 얕은 심도, 슬로우 셔터, 회오리 보케(63번 Helios), 85mm(15·31번), 핸드헬드. 웜 미스트는 역광 + 낮게 깔린 안개 조합이라 새 기법으로 보지 않음</li>
+    </ul>
+  </aside>
+
+  <aside class="note">
     <h2>직접 볼 링크 (주소 확인 완료)</h2>
     <ul>
+      <li><a href="https://www.threads.com/@crome.ai/post/DhXt-K7jVMU">@crome.ai 카메라 세팅 15가지 크리스마스 에디션</a> — 필름·필터 룩을 같은 인물로 비교한 예시 카드 5장과 영상(155·156번)</li>
       <li><a href="https://www.youtube.com/live/38f14vHSCFo">Higgsfield AI Filmmaking Workshop 원본</a> — 공식 라이브 5시간 53분(노트에 적힌 주소, 영상은 열어 보지 않음)</li>
       <li><a href="https://aitrend-library.pages.dev/g/higgsfield-filmmaking-workshop/">AI TREND: 힉스필드 워크숍 노트</a> — 슬라이드 화면과 함께 정리(149~154번)</li>
       <li><a href="https://aitrend-library.pages.dev/g/higgsfield-film-prompts/">AI TREND: 강의 지시문 모음</a> — 단계별 지시문 10개와 체크리스트</li>
@@ -527,6 +540,8 @@ const D = [
   [134,"n","'핑크' 대신 톤 이름(@_alice_hanny, 크레용 톤 차트 8장) — 같은 색 계열도 12단계 이름이 있음. 예: 더스티 로즈·블러시·버블검(분홍) / 세룰리안·더스티 블루·파우더 블루(파랑) / 세이지·모스·피스타치오(초록) / 오커·앰버·커스터드(노랑) / 러스트·번트 오렌지·크림시클(주황) / 크림슨·새먼(빨강) / 마호가니·토피·라이트 토프(갈색) / 헤더 라벤더·오키드(보라). 프롬프트엔 영어 톤 이름 + HEX를 같이. 밝기와 채도를 따로 바꾸는 법은 123번(같은 밝기 회색 섞기)"],
   [143,"n","조명·렌즈 이름은 '화면에 보이는 결과'로 풀어 씀 — 북 라이트가 책 모양 조명으로 나온 사례(@paperwiz0, 첨부 이미지 판독). 북 라이트 = 램프를 반사판에 튕긴 뒤 큰 확산천을 한 번 더 통과시킨 넓고 부드러운 빛인데, 예시 이미지에는 펼친 책처럼 생긴 LED 패널이 화면 안에 들어오고 얼굴 절반이 어두운 로우키가 됨. 바꿔 쓸 문구(Claude 제안·미검증): `a very large, soft source just outside the frame, 45 degrees camera left, wraps around the face; shadow edges are gradual, the far cheek stays only slightly darker, broad soft catchlights in both eyes; no lighting equipment visible in frame`. 아나모픽도 이름만 쓰지 말고 `vertical oval highlights in the far background`, `a thin horizontal blue streak from the headlights, kept below eye level`처럼. 화면비 2.39:1은 문장이 아니라 생성 설정이나 편집 크롭으로 맞춤"],
   [144,"n","돌리 줌은 방향 조합에 따라 배경이 반대로 움직임 — 전진 돌리 + 줌 아웃 = 배경이 멀어지고 넓어짐(혼자 남겨진 느낌·현기증) / 후진 돌리 + 줌 인 = 배경이 커지며 다가와 눌림(압박·포위감). 인물 크기는 둘 다 그대로. 프롬프트에는 카메라 방향·줌 방향·인물 크기 고정·배경 변화 4가지를 서로 맞게 씀: `the camera tracks forward while the lens zooms out; [Subject] stays exactly the same size in frame; the corridor behind stretches away and reveals more of its walls`(Claude 제안·미검증). ⚠️ Cascade Hub 원문 프롬프트는 전진 + 줌 아웃인데 배경이 압축된다고 적혀 있어 그대로 복사하면 안 됨. 줌이 변하는 샷이라 '40mm' 하나로 고정해 쓰는 것도 맞지 않음"],
+  [155,"n","필름·필터 이름은 화면에 남는 흔적으로 풀어 씀(@crome.ai 카메라 세팅 15가지, 예시 이미지·영상 판독. 영어 문구는 Claude 제안·미검증) — ① CineStill 800T: 밤 거리 전구의 속은 흰색, 둘레만 붉은 테두리, 그늘은 청록 `white-hot bulb cores with a tight red halo around each one, teal shadows` ② Pro-Mist: 광원이 흰 우윳빛으로 넓게 번지고 검정이 살짝 뜸, 얼굴 윤곽은 유지 `each lamp blooms into a soft milky white glow, blacks slightly lifted, facial features still defined` ③ Super 8: 모서리가 둥근 4:3 화면, 누런 갈색, 굵은 입자 `rounded-corner 4:3 film gate with black on both sides, faded yellow-brown color, coarse grain` ④ Kodak Portra: 낮은 햇빛, 살구빛 피부, 부드러운 그림자 `warm peach skin tones in low window sun, soft shadow edges` ⑤ 90년대 캠코더: 정면 플래시로 얼굴만 밝고 뒤는 어두움, 가로 주사선, 화면 맨 아래 노이즈 띠 `direct on-camera flash, bright face against a dark room, faint horizontal scan lines, a thin noise strip along the bottom edge`. REC·날짜 글자는 편집에서 얹음 ⑥ 금빛 플레어: 화면 안 광원에서 반대쪽 아래로 팔각형 빛 동그라미가 한 줄로 늘어섬 `a diagonal chain of pale gold octagonal ghosts running from the lamp to the opposite lower corner` ⑦ 페이드 매트: 검정이 진회색으로 뜨고 채도가 낮은데 붉은 옷 하나만 색이 남음 `blacks lifted to dark gray, low saturation, the dark red velvet is the only strong color`. ⚠️ Pro-Mist와 할레이션은 다른 효과: 앞은 렌즈 필터의 흰 번짐, 뒤는 필름의 붉은 테두리. 한 줄에 같이 쓰면 무엇이 나올지 정해지지 않으니 하나만 고름"],
+  [156,"n","룩이 바뀌는 순간은 그 룩의 재료로 화면을 덮어 넘김(@crome.ai 영상 판독) — 아나모픽 보케 컷 끝에는 초점 나간 금빛 덩어리가 화면을 가로지르고, 슈퍼 8 컷 앞에는 입자가 굵은 주황빛 화면이 한 번 덮이고, 코닥 포트라 컷 끝에는 크림색 천이 렌즈 앞을 쓸고 지나감. 120번(기둥·나무가 닦는 순간)과 원리는 같고, 가리는 물건을 룩에 맞추는 점이 새로움. 문구(Claude 제안·미검증): `an out-of-focus cream curtain sweeps across the lens from right to left and fills the whole frame`. 다음 컷도 같은 색으로 덮인 화면에서 시작해 편집에서 이음. 생성으로 만든 것인지 편집 효과인지는 글에 없음"],
   [130,"n","'예쁘게' 대신 비주얼 스타일 이름 50개(핀터레스트 보드 '50가지 비주얼 스타일 레퍼런스', 김성수) — 실사 영상에 바로 쓰기 좋은 것: Liminal Space Photography(사람 없는 빈 실내, 낮은 형광등, 텅 빈 불안감) · Soft Focus Still Life(얕은 심도·흐린 하이라이트 정물) · Infrared Photography(초록 잎이 분홍·빨강으로, 하늘은 진한 청록) · Scanography(평판 스캐너 위 꽃·사물, 검은 배경, 극히 얕은 심도) · Cyanotype(감광지 청사진, 흰 실루엣+진한 프러시안 블루) · Microscopy Imagery(규조류·현미경 암시야 색) · Liquid Chrome(거울 같은 액체 금속) · Holographic(무지갯빛 홀로그램 포일) · Heatmap Effect(열화상 무지개 그레이드) · Claymorphism(부드러운 파스텔 클레이 3D) · Low-Poly CGI · Frutiger Aero(맑은 하늘·유리·물방울 Y2K). 그래픽·타이틀용: Risograph · Halftone · Xerox · Punk Zine · Thermal Receipt · Swiss Style · Blackletter · Distorted Typography · Acid · Hyperpop · Op Art · Rubber Stamp · Mezzotint · Antique Engraving · Toile de Jouy · Gzhel 등. 스타일명 1개 + 그 스타일을 만드는 '보이는 특징' 2~3개를 같이 적는 게 원칙(이름만 쓰면 엔진마다 해석이 다름 — 미검증)"]]],
  ["D","텍스트·글자",[
   [20,"o","한글 간판류는 전경 큰 글자만 보고 판단하지 말고 중경 작은 글자까지 200~300% 확대 검수. 모든 엔진이 100% 깨끗하지 않으므로 글자 영역 별도 리터치 또는 글자가 안 보이는 구도 선택"],
