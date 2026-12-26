@@ -299,8 +299,18 @@ code { background:var(--code-bg); border:1px solid var(--line); border-radius:4p
   </aside>
 
   <aside class="note">
+    <h2>22차 링크: 한복 화보 모델 3종 비교 (2026-12-26)</h2>
+    <ul>
+      <li>148번 갱신(신규 번호 없음). @ray89.story 후속 글(카드 6장) 판독: GPT Image 2.6 Flare·Sunburst, Seedream 5.5</li>
+      <li>⚠️ 얼굴 순위는 각도 차이가 섞임: Seedream 3장은 모두 턱을 들거나 숙인 옆얼굴이고 2장은 갓이 얼굴을 가림. 정면에 가까운 얼굴은 Flare에 있음</li>
+      <li>⚠️ 모델별 2~3장이고 그중 2장은 피부 보정본. 캐릭터·의상 원판과 생성 프롬프트는 비공개</li>
+    </ul>
+  </aside>
+
+  <aside class="note">
     <h2>직접 볼 링크 (주소 확인 완료)</h2>
     <ul>
+      <li><a href="https://www.threads.com/@ray89.story/post/DhZH0fijV8U">@ray89.story 한복 화보 이미지 모델 3종 비교</a> — 얼굴·의상 비교와 보정 전후(148번)</li>
       <li><a href="https://www.threads.com/@ray89.story/post/DhHu4VtkQUB">@ray89.story 피부 잔흔 보정 프롬프트</a> — 첫 댓글에 영어 원문, 카드에 원본·GPT·Seedream 5.5 비교(147번)</li>
       <li><a href="https://www.threads.com/@ray89.story/post/DhWPk72I4tn">@ray89.story GPT Image 2.6 Flare vs Seedream 5.5</a> — 두 인물 컷 비교와 보정 전후(148번)</li>
       <li><a href="https://aistudio.dropshot.io/ko/workspace/board?toolName=character-reel&amp;panel=tool">드롭샷: 캐릭터 릴 도구</a> — 인물 이미지 + 표정 + 대사로 5초 참조 영상 생성(유료, 720p 632크레딧 표시, 2026-12-24 확인). 로그인 없이 입력 화면까지 보임(145번)</li>
@@ -431,7 +441,7 @@ const D = [
   [121,"n","얼굴 크롭을 주 정체성으로, 시트는 옆모습 보정용(@bihyeonsil_station, Happy Wan 19초 라이브 클로즈업) — 레퍼런스 2장: @얼굴(시트에서 정면 얼굴만 자른 무보정 크롭) + @캐릭터 시트. 문장: 둘은 같은 사람, `Use the crop as the primary identity at every scale`, 고개를 돌릴 땐 시트의 3/4·측면으로 코·턱·볼을 맞춤, 쌍꺼풀 선·눈 사이 거리·자연스러운 비대칭·눈썹 높이·코 폭·윗입술/아랫입술 윤곽·턱 비율을 이름으로 나열, `avoid portrait beautification and facial reshaping`. 연출은 고정 카메라·정면 소프트광·머리 크기와 키라이트 위치 유지, 약 20°만 돌림. 구간: 0~5초 정면 고정 → 5~14.78초 같은 샷 안에서 약 20° 돌림 → 14.78초 노래에 맞춰 컷 하나로 처음 구도·머리 크기·빛으로 돌아옴(첫·끝 모음을 비교하기 쉽게). 립싱크: GPT 6.2 Astra에 곡 WAV와 가사를 주고 가사별 시작 초를 받음 → 19초만 잘라 오디오 참조로 → 프롬프트에 '0.17초에 첫 소절' 식으로 시각 지정. 결과 프레임(4초 정면·15초 돌린 컷)에서 얼굴이 비슷하게 유지됨. 인용 글(@ray89.story): '두 레퍼런스는 같은 사람' 연결 문장만 써도 Happy Wan 일관성이 꽤 해결됨. ⚠️ Happy Wan 전용 기법 — 얼굴 정체성 처리는 엔진마다 다르므로 Seedance 2.5 규칙으로 옮기지 않음(사용자 결정 2026-12-10). 시트 제작: 얼굴 Midjourney → 시트 GPT Image 2.6 → Seedream 5.5로 다시 보정"],
   [122,"n","얼굴 전용 6칸 시트를 전신 시트와 함께(@bihyeonsil_station, Happy Wan 15초 액션) — 전신 시트만 넣으면 얼굴이 너무 작아 눈이 가늘고 날카로워지고 입술이 얇아짐(머리색·옷·액세서리는 맞아도 딴사람). 얼굴만 6칸: 정면 / 좌우 비스듬 / 좌우 옆모습 / 뒷모습, 칸 사이 흰 여백 넉넉히(얼굴끼리 안 겹치게), 머리와 목까지만, 무표정·입 다묾. 추가 후 9~10초 큰 얼굴 구간에서 눈 크기·입술 모양이 시트와 같아짐, 볼 홍조는 아직 진함. 104번(MASTER 크롭 3장)·T3(얼굴 5각도)와 같은 방향의 영상 실측 사례. 작성자는 '효과 있던 5가지'라고 했지만 실제로는 1번만 올림(로그인 후 재확인). ⚠️ Happy Wan 전용 — Seedance 2.5로 옮기지 않음(사용자 결정 2026-12-10)"],
   [127,"n","Nano Banana 3 실사용 비교 — ① 원본 일러스트 → 정면 이미지 변환에서 GPT Image 2.6(Sunburst)은 특징이 조금씩 바뀌고 Nano Banana 3는 유지, 해상도↑·비용 약 절반, 파츠 분리(머리·옷·소품 낱개)가 한 번에 고품질(@yskim3271, Live2D 자동화 하네스) ② Google Flow + Nano Banana 3 영역 선택 편집: 물체 하나를 둘러 선택 → 프롬프트로 크기 변경(쥐를 고양이만큼)·위치 이동(그릇)·색 변경(초밥)·배경 떼어내기(민들레 PNG), 빛·질감 유지(@tomas.sakro 영상, 설명은 meta.ai 요약). T1 국소 편집의 도구 후보"],
-  [148,"n","닮음 우선이면 GPT Image 2.6 Flare + 피부 보정, 빛·질감 우선이면 Seedream 5.5(@ray89.story, 같은 프롬프트·같은 캐릭터 2명) — 작성자 판단: Flare는 원판 얼굴에 더 가깝지만 피부가 거칠고, Seedream은 완성도가 높지만 캐릭터를 조금 덜 따름. 둘을 잇는 순서: Flare로 얼굴·구도 → Seedream 5.5에 147번 문구로 피부 정리. 공개 결과가 모델별 1장이고 원판 비공개라 참고용, 기본 엔진은 Seedream 5.5 유지"],
+  [148,"n","이미지 모델 순서: Seedream 5.5로 먼저 만들고, 안 되면 GPT Image 2.6 Sunburst(사용자 결정, 2026-12-26) — 넘어가는 때: 다시 뽑아도 얼굴이 계속 안 닮을 때. Sunburst 결과는 볼·목 잔선을 확인하고, 있으면 147번 문구로 잔흔만 지움. 근거(@ray89.story 한복 화보 비교, 작성자 판단): 얼굴은 Flare 최고·Sunburst 좋은 편·Seedream은 구도에 따라 약함 / 의상은 Seedream·Sunburst 공동 1위, Flare 3위. 얼굴과 의상을 함께 지켜야 하는 광고 키컷이라 Flare 대신 Sunburst. 모델별 2~3장이고 얼굴 각도가 달라 참고용, 자체 비교는 하지 않음"],
   [129,"n","복셀 프리비즈(@bangcyrae_, Hyper Voxel Previz) — 보라색 복셀로 된 인물 움직임을 참조로 3D 캐릭터 결과 생성(좌 복셀·우 결과 2분할 영상). 작성자 결론: 3D·three.js·화이트 모델링·복셀 프리비즈는 시각화와 데이터 처리 방식만 다르고 결과는 비슷, 원하는 방식으로 쓰면 됨. 댓글: Antigravity로 만들었다는 답. 86번(회색 찰흙)·94번(망가뜨린 참조)·116번(스플랫)과 같은 계열 사례"],
   [136,"n","Nano Banana 3 편집 지시 3줄 틀(@kyleinmind, 활용 10가지) — 만들 것 한 줄 → `- 바꿀 곳:` → `- 그대로:` → `- 결과:`(투명 PNG·비율) + 품질 한 줄, 색은 HEX(`#1F2A44`). 예: 색깔별 3컷은 '바꿀 곳: 왼쪽 병 몸통 색만 / 그대로: 모양·로고·라벨·배경·조명·각도 / 세 컷 같은 구도로 나란히'. 2×2 스토리보드는 컷마다 거리를 다르게(전신→상반신→손), '칸 안에 설명 글자 넣지 말 것'. 브랜드 색·글꼴·배너 3장을 스타일로 저장해 두고 `@이름 스타일로` 호출. 44번(change only X)과 같은 방향"],
   [137,"n","이미지 1장 → 60fps 2.5D 시차 영상 오픈소스 스킬 maobao-ai/banana3-25d-parallax(@choi.openai 소개) — Nano Banana 3로 투명 레이어 분리 → 레이어마다 깊이 → 카메라 프리셋 5개로 움직임. 프레임을 새로 생성하지 않아 얼굴·그림체가 그대로(원본 픽셀 접합, SSIM 검증). Antigravity 스킬로 설치. 키컷을 짧은 무빙으로 보여줄 때 영상 모델 대신 쓸 후보(미검증)"]]],
