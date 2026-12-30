@@ -82,7 +82,7 @@ code { background:var(--code-bg); border:1px solid var(--line); border-radius:4p
 
 <main id="root">
   <h1>범용 프롬프트 설정 가이드</h1>
-  <p class="lead">특정 프로젝트와 무관하게 쓸 수 있는 원칙 156개. 링크 분석(1차 21개, 2차 17개, 3차 10개, 4차 5개, 5차 9개, 6차 7개, 7차 10개, 8차 10개, 9차 8개, 10차 7개, 11차 7개, 12차 8개, 13차 2개, 14차 12개, 15차 1개, 16차 11개, 18차 1개, 19차 2개, 20차 1개, 21차 2개, 23차 6개, 24차 2개, 자체 테스트 1개)에서 온 것은 <span class="tag new">신규</span>, 기존 학습에서 온 것은 <span class="tag old">기존</span>으로 표시했습니다.</p>
+  <p class="lead">특정 프로젝트와 무관하게 쓸 수 있는 원칙 161개. 링크 분석(1차 21개, 2차 17개, 3차 10개, 4차 5개, 5차 9개, 6차 7개, 7차 10개, 8차 10개, 9차 8개, 10차 7개, 11차 7개, 12차 8개, 13차 2개, 14차 12개, 15차 1개, 16차 11개, 18차 1개, 19차 2개, 20차 1개, 21차 2개, 23차 6개, 24차 2개, 25차 4개, 자체 테스트 1개)에서 온 것은 <span class="tag new">신규</span>, 기존 학습에서 온 것은 <span class="tag old">기존</span>으로 표시했습니다.</p>
   <div class="tools">
     <button id="fNew" aria-pressed="false">신규만 보기</button>
     <button id="cpAll">전체 복사</button>
@@ -332,8 +332,22 @@ code { background:var(--code-bg); border:1px solid var(--line); border-radius:4p
   </aside>
 
   <aside class="note">
+    <h2>25차 링크: 힉스필드 공식 스킬 9개 (2026-12-30)</h2>
+    <ul>
+      <li>158~161번 신규. @do.aiworks 글·댓글·카드 1장과 공개 저장소(MIT, 버전 0.14.0, 2026-11-05 커밋) 중 이미지·영상 관련 문서를 읽음. 웹사이트 스킬과 스크립트 대부분은 읽지 않았고, 설치·생성 테스트는 하지 않음</li>
+      <li>⚠️ 글의 '통째로 공개'는 일부만 맞음: 제품 사진 스킬과 마켓 카드 스킬은 최종 프롬프트를 힉스필드 서버가 만들며 문안은 공개되지 않음. 전문이 있는 쪽은 썸네일·목업·내레이션 영상</li>
+      <li>⚠️ 반례: '프롬프트는 약 200토큰 아래, 길면 망가짐' ↔ 타임코드로 길게 쓰는 기존 방식. 같은 저장소의 썸네일 문안도 길고 모델별 근거가 없음 → 기존 규칙 유지</li>
+      <li>⚠️ 반례: 수정본을 다음 수정의 원본으로 씀 ↔ 매번 원본에서 수정(2026-12-26 결정) → 결정 유지</li>
+      <li>⚠️ 반례: 이미지→영상은 시작 프레임이 기본 ↔ @Image 레퍼런스 방식 → 기존 방식 유지</li>
+      <li>⚠️ 모델 안내가 11월 초 기준이라 Seedream 5.5가 없음 → 이미지 모델 순서(Seedream 5.5 → GPT Image 2.6 Sunburst)는 그대로</li>
+      <li>중복으로 항목화 안 함: 레퍼런스 번호·역할 지정, 바꿀 것만 편집, 얼굴 고정 문장, 부정문 대신 긍정문, 싼 단계에서 먼저 확인</li>
+    </ul>
+  </aside>
+
+  <aside class="note">
     <h2>직접 볼 링크 (주소 확인 완료)</h2>
     <ul>
+      <li><a href="https://github.com/higgsfield-ai/skills">힉스필드 공식 스킬 9개 (MIT)</a> — 158~161번. 먼저 볼 문서: brandkit의 mockups·qa-and-iteration, youtube-thumbnail의 thumbnail-frameworks. <a href="https://www.threads.com/@do.aiworks/post/DhiFI5jj8Tr">소개 글</a></li>
       <li><a href="https://www.threads.com/@crome.ai/post/DhXt-K7jVMU">@crome.ai 카메라 세팅 15가지 크리스마스 에디션</a> — 필름·필터 룩을 같은 인물로 비교한 예시 카드 5장과 영상(155·156번)</li>
       <li><a href="https://www.youtube.com/live/38f14vHSCFo">Higgsfield AI Filmmaking Workshop 원본</a> — 공식 라이브 5시간 53분(노트에 적힌 주소, 영상은 열어 보지 않음)</li>
       <li><a href="https://aitrend-library.pages.dev/g/higgsfield-filmmaking-workshop/">AI TREND: 힉스필드 워크숍 노트</a> — 슬라이드 화면과 함께 정리(149~154번)</li>
@@ -423,6 +437,7 @@ code { background:var(--code-bg); border:1px solid var(--line); border-radius:4p
       <li><a href="https://github.com/EL4CTEO/rust-blender-mcp">rust-blender-mcp (EL4CTEO)</a> — 139번, Blender 4.2+</li>
       <li><a href="https://github.com/dextune/mov2rig">mov2rig (dextune)</a> — 139번, 영상 → 모션 캡처 → 3D 캐릭터</li>
       <li><a href="https://zhoujingyu.com/nedo">NeDO 프로젝트 페이지</a> — 139번, 물리 시뮬 연구</li>
+      <li><a href="https://github.com/Zambrini/squirrel-view-opus-5-6">Squirrel View 전체 코드 (Zambrini, MIT)</a> — 157번, 블렌더 Cycles 30초 실사풍. <a href="https://x.com/DanielZambrini/status/2135352552531108343">원본 영상</a></li>
       <li><a href="https://github.com/hoperkim/ace-music-studio-ui">ACE Music Studio UI (hoperkim)</a> — ACE Music v1 Flash 로컬 작곡 + 악보·피아노롤(8GB VRAM). 영상 규칙은 음악 없음이라 참고만</li>
     </ul>
   </aside>
@@ -474,6 +489,7 @@ const D = [
   [127,"n","Nano Banana 3 실사용 비교 — ① 원본 일러스트 → 정면 이미지 변환에서 GPT Image 2.6(Sunburst)은 특징이 조금씩 바뀌고 Nano Banana 3는 유지, 해상도↑·비용 약 절반, 파츠 분리(머리·옷·소품 낱개)가 한 번에 고품질(@yskim3271, Live2D 자동화 하네스) ② Google Flow + Nano Banana 3 영역 선택 편집: 물체 하나를 둘러 선택 → 프롬프트로 크기 변경(쥐를 고양이만큼)·위치 이동(그릇)·색 변경(초밥)·배경 떼어내기(민들레 PNG), 빛·질감 유지(@tomas.sakro 영상, 설명은 meta.ai 요약). T1 국소 편집의 도구 후보"],
   [148,"n","이미지 모델 순서: Seedream 5.5로 먼저 만들고, 안 되면 GPT Image 2.6 Sunburst(사용자 결정, 2026-12-26) — 넘어가는 때: 다시 뽑아도 얼굴이 계속 안 닮을 때. Sunburst 결과는 볼·목 잔선을 확인하고, 있으면 147번 문구로 잔흔만 지움. 근거(@ray89.story 한복 화보 비교, 작성자 판단): 얼굴은 Flare 최고·Sunburst 좋은 편·Seedream은 구도에 따라 약함 / 의상은 Seedream·Sunburst 공동 1위, Flare 3위. 얼굴과 의상을 함께 지켜야 하는 광고 키컷이라 Flare 대신 Sunburst. 모델별 2~3장이고 얼굴 각도가 달라 참고용, 자체 비교는 하지 않음"],
   [129,"n","복셀 프리비즈(@bangcyrae_, Hyper Voxel Previz) — 보라색 복셀로 된 인물 움직임을 참조로 3D 캐릭터 결과 생성(좌 복셀·우 결과 2분할 영상). 작성자 결론: 3D·three.js·화이트 모델링·복셀 프리비즈는 시각화와 데이터 처리 방식만 다르고 결과는 비슷, 원하는 방식으로 쓰면 됨. 댓글: Antigravity로 만들었다는 답. 86번(회색 찰흙)·94번(망가뜨린 참조)·116번(스플랫)과 같은 계열 사례"],
+  [158,"n","제품·간판·옷에 로고 얹기(힉스필드 공식 스킬 brandkit 문서) — '박스에 로고'로 끝내지 말고 다섯 가지를 적음: ① 어느 면 ② 위치(가로 중앙, 위쪽 1/3) ③ 크기(그 면의 몇 %, 둘레 여백) ④ 방향(모서리·솔기에 맞춤) ⑤ 입힌 방식(인쇄·자수·박·각인이 주름·결·반사를 따름). 로고 파일도 재질에 맞춤: 매끈한 면은 컬러, 크라프트지·밝은 천은 검정 단색, 어두운 면은 흰 단색, 양각·음각·박·레이저 각인은 항상 단색. 읽히는 글자가 있으면 두 번에 나눔: Seedream으로 그 면을 비운 장면을 먼저 만들고 → GPT Image에 장면 + 로고 원본을 넣어 글자만 얹음. 정면 평면(포스터·화면·카드)은 생성하지 말고 편집에서 원본을 그대로 합성. 문구(Claude 재구성·미검증): `Print the exact logo from @Image 2 on the [front panel] of the [box] in @Image 1. Horizontally centered, upper third, [30%] of the panel width, clear margin on all sides. One-color [black] ink that follows the paper grain and folds. Keep the logo's shape, spelling and proportions, and keep everything else in @Image 1 unchanged.`"],
   [136,"n","Nano Banana 3 편집 지시 3줄 틀(@kyleinmind, 활용 10가지) — 만들 것 한 줄 → `- 바꿀 곳:` → `- 그대로:` → `- 결과:`(투명 PNG·비율) + 품질 한 줄, 색은 HEX(`#1F2A44`). 예: 색깔별 3컷은 '바꿀 곳: 왼쪽 병 몸통 색만 / 그대로: 모양·로고·라벨·배경·조명·각도 / 세 컷 같은 구도로 나란히'. 2×2 스토리보드는 컷마다 거리를 다르게(전신→상반신→손), '칸 안에 설명 글자 넣지 말 것'. 브랜드 색·글꼴·배너 3장을 스타일로 저장해 두고 `@이름 스타일로` 호출. 44번(change only X)과 같은 방향"],
   [137,"n","이미지 1장 → 60fps 2.5D 시차 영상 오픈소스 스킬 maobao-ai/banana3-25d-parallax(@choi.openai 소개) — Nano Banana 3로 투명 레이어 분리 → 레이어마다 깊이 → 카메라 프리셋 5개로 움직임. 프레임을 새로 생성하지 않아 얼굴·그림체가 그대로(원본 픽셀 접합, SSIM 검증). Antigravity 스킬로 설치. 키컷을 짧은 무빙으로 보여줄 때 영상 모델 대신 쓸 후보(미검증)"]]],
  ["B","프롬프트 문장 설계",[
@@ -554,6 +570,9 @@ const D = [
   [141,"n","모션그래픽 키워드 추가(@yeonsidesign, Astra 6.3) — Stroke Draw(선이 그려지며 등장, 로고·아이콘 첫 등장) · Morph(형태가 다른 형태로) · Stagger(요소가 시차를 두고 차례로) · Mask Reveal(가림막이 걷히며 드러남) · Kinetic Typography(글자 자체가 움직이며 리듬). Bounce는 98번에 있음. 자막·타이틀을 코딩 에이전트로 만들 때 이 이름으로 지시"]]],
  ["E","생성·검수 운영 (비용 절약)",[
   [154,"n","AI 티 검수표(힉스필드 6시간 강의, 이미지 6가지는 슬라이드 확인) — 이미지: ① 출처 없는 고른 빛 ② 눈빛 점 없는 왁스 피부 ③ 과한 샤픈과 후광 ④ 뭉개진 잔디테일 ⑤ 전부 초점이 맞아 깊이 없음 ⑥ 게임·CG 질감. 영상은 여기에 더해 무결성(형태 변형·물리·크기·접촉) → 논리(다친 뒤 흔적이 사라지는 등) → 연출(자리·연기·구도·빛에 의도가 있는지) 순서로 봄"],
+  [159,"n","시안 묶음에서 틀린 장을 고치는 순서(힉스필드 공식 스킬 brandkit 검수 문서) — ① 어긋난 규칙의 이름을 먼저 말함(로고 비율, 색 역할, 카피 철자 등) ② 다시 생성할 문제인지 편집으로 끝날 문제인지 나눔: 글자·로고 위치·색값·크기·정렬은 편집, 장면·빛·재질은 생성 ③ 통과한 장은 건드리지 않고 그 장만 고침 ④ 고친 장만 검사한 뒤 전체를 나란히 놓고 한 번 더 봄. 색값·치수·글자는 AI가 '맞다'고 해도 믿지 말고 직접 잼. 넓은 원칙(틀린 곳만 고치기)은 기존과 같고, 생성/편집을 먼저 가르는 단계가 새로움"],
+  [160,"n","내레이션 영상은 목소리를 먼저 확정하고 그림을 나중에(힉스필드 공식 스킬 faceless-video 문서) — 음성을 만들어 길이를 잰 뒤 통과한 것만 영상 생성으로 넘김. 10초 칸이면 말이 8.0~9.8초 사이에 끝나야 함(칸 길이 −2.0초 ~ −0.2초). 넘치면 재생 속도를 올리지 말고 문장을 고쳐 다시 녹음, 한 줄당 3번까지. 영상 프롬프트에는 대사를 넣지 않음. 첫 클립에서 스타일·인물을 확인한 뒤 나머지를 제출. 문서의 10초 26~30단어는 영어식 출발값이라 한국어는 직접 재서 맞춤. 영상 안에서 인물이 말하는 컷에는 해당하지 않음"],
+  [161,"n","시안 여러 개를 낼 때 무엇을 바꿀지(힉스필드 공식 스킬 thumbnail·cookbook 문서) — ① 만들기 전에 서로 다른 틀로 컨셉을 5개 이상 적고, 궁금증이 가장 큰 것을 고름(전후 비교, 크기 대비, 같은 물건 반복, 실제 요소 하나만 과장, 정점 직전 동작, 지도·부감 등) ② 폭 120px로 줄여도 1초 안에 읽히는지 봄 ③ 변형은 컨셉·표정·카메라 중 하나만 바꾸고 레퍼런스와 설정은 고정 ④ 광고 영상은 같은 형식에 도입부 4개를 먼저 비교하고, 형식 비교는 그다음(문서의 권장이며 근거 수치는 없음) ⑤ 과장은 하되 영상에 없는 결과·제품·수치는 넣지 않음. 유튜브 썸네일용 문서라 채도 높고 번쩍이는 조명 문구는 실사 키컷에 가져오지 않음"],
   [22,"n","본 생성 전에 저해상도 소량 테스트로 함정(배경 유지, 컷 분할, 워터마크 등) 파악 후 본 생성"],
   [23,"n","동시 제출로 속도를 내되, 로컬 무거운 후처리는 동시 작업 수를 제한"],
   [24,"n","정확한 박자·프레임이 필요한 요소는 코드가 담당하고 AI는 그림과 움직임만 담당"],
@@ -580,6 +599,7 @@ const D = [
   [92,"n","음악을 화면 사건에 맞춰 자르기(@paperlogy_life) — 생성 곡을 0.05초마다 RMS(dB)로 재서 첫 큰 타격(HIT)·거의 무음 마디(HUSH, −30dB 아래)·드롭(DROP)을 찾고, 세 토막으로 잘라 스침·하얘지기 시작·하얀 화면을 뚫고 나옴에 붙임(생성 곡은 문안대로 드롭이 오지 않음). 영상 생성 프롬프트엔 `No music, no voices`. 마무리 −14 LUFS, 트루피크 −1 dBFS 아래. 아트리스트 실측(2026-11): 10초 480p 초안 약 2,000크레딧, 10초 1080p 약 10,000, 20초 한 편 약 24,000~26,000"],
   [93,"n","프리비즈 사이트 같은 웹 도구를 고칠 때 구글 공식 chrome-devtools-mcp — AI가 크롬을 열어 콘솔 에러·네트워크 요청·로딩 속도(LCP)를 직접 확인. Claude Code는 `/plugin marketplace add ChromeDevTools/chrome-devtools-mcp`, 그 밖은 MCP 설정에 `npx -y chrome-devtools-mcp@latest`. 지금 쓰는 Claude in Chrome도 콘솔·네트워크를 읽으므로 기능이 많이 겹침"],
   [100,"n","Claude로 코드 영상 만들 때 도구 고르기(@qjc.ai, 같은 장면을 4가지로 비교) — Python: 손그림·자유 스타일, 수학·데이터 시각화 / Motion Canvas: 깔끔하고 매끄러운 지식·튜토리얼(비슷한 Remotion은 React 기반 템플릿 대량 생산) / Three.js: 웹 실시간 3D·인터랙티브 / Blender: 영화급 빛·그림자·카메라·제품 시연, 렌더가 가장 오래 걸림"],
+  [157,"n","영상 AI 없이 블렌더로 실사풍 30초 — 코드 공개 사례(Daniel Zambrini 「Squirrel View」, @turtle_buff 소개, 저장소 README·렌더 코드 읽음, 직접 실행은 안 함). Opus 5.6 최고 강도로 10시간 40분(작성자), Python 2,479줄. 순서: ① 나무껍질·잎맥·이끼·털을 코드로 생성 ② 30초 연기(눈 위치·시선·초점·깜빡임·발 딛는 시점)를 한 파일로 먼저 확정 ③ Cycles로 1920×1080 30fps 렌더 ④ 후반에서 노이즈 정리·빛줄기·먼지·그레인 ⑤ 소리도 ②의 데이터로 만들어 발소리가 프레임에 맞음. 가져다 쓸 점: 샘플 수를 구간별로 다르게(빠른 움직임 26, 손에 든 도토리 52, 어두운 굴 안 56) / 4프레임마다 먼저 렌더해 전체 흐름을 보고 나머지를 채움 / 50프레임씩 끊고 검은 구멍을 자동 검사 / 끝난 프레임은 건너뛰어 이어서 렌더. 렌더는 M3 Pro에서 프레임당 약 16초, 약 4시간. ⚠️ 제작 프롬프트는 원글·README에 없음, 코드는 맥(Metal) 전용이라 윈도우는 GPU 설정 수정 필요"],
   [107,"n","AI 질감 대신 실제 촬영 질감을 살짝(@tlvcdesigns, 브랜드 디자이너) — AI로 만든 종이·인쇄 질감은 저화소에 인위적. 햇빛 좋은 날 DSLR로 찍은 종이 질감(작성자 공유 10장, 144dpi·가로 2000px+)을 화면 일부에 옅게 얹으면 밀도가 오르고 AI 슬롭 느낌이 줄어듦. 과하면 무겁고 올드해짐. 포스터·키컷·타이틀 카드 후반 레이어용"],
   [112,"n","Suno 곡이 다 비슷하면 편곡 정보를 넣음(@mtownsound) — ① 장르 이름만 쓰지 말고 BPM·박자를 숫자로 ② 악기 이름 대신 역할(피아노 → '8분 아르페지오 리드', 베이스 '루트만', 벌스 드럼 '브러시 2·4') ③ 섹션마다 밀도(벌스 8마디 얇게 → 코러스 16마디 풀밴드), 빼야 할 소리는 Exclude 칸(EDM 신스 리드, 과한 리버브). 같은 화면의 다른 글(@sunopromptlab): 코드 진행을 실제 코드명으로(F#m–D–A–E), 가사 칸 [Verse] [Chorus] 대괄호 안에 구간별 지시, 보컬도 구간마다(벌스 가성·후렴 벨팅). 92번(생성 곡을 RMS로 잘라 붙이기)과 같이 쓰면 광고 BGM 길이 맞추기 쉬움"],
   [113,"n","영상 → 효과음 자동 생성 CapCut Seed Audio 1.5(@cutoven.ai, CapCut 광고 릴스) — CapCut 웹 Video Studio에 영상을 올리고 `Generate film sound that matches the scene` 식으로 지시하면 장면에 맞는 소리를 만듦. 후시 녹음처럼 깔아 AI 영상 특유의 지직거림을 덮는 용도라고 소개. 광고 게시물이라 비교·검증 없음"],
